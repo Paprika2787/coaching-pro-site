@@ -20,6 +20,7 @@ LANGUES = ("fr", "en", "es")
 
 CHEMINS = {
     "support": {"fr": "/assistance/", "en": "/en/support/", "es": "/es/soporte/"},
+    "privacy-policy": {"fr": "/confidentialite/"},
     "legal-notice": {"fr": "/mentions-legales/"},
 }
 # [legal] contact de coaching-pro (profil du dépôt privé) : celui de l'app et de sa politique.
@@ -33,6 +34,8 @@ LIBELLES_APP = {
     "es": ("Perfil", "Ajustes", "Privacidad y datos personales",
            "Exportar mis datos (portabilidad)", "Eliminar mi cuenta"),
 }
+# Rubrique de l'assistance qui lie les textes légaux (src/support-*.md).
+TEXTES_LEGAUX = {"fr": "Textes légaux", "en": "Legal documents", "es": "Documentos legales"}
 # Délai de la politique (« Délai de réponse : 1 mois maximum (Art. 12 RGPD) »).
 DELAI = {"fr": "1 mois maximum", "en": "1 month at most", "es": "1 mes como máximo"}
 # LegalFrenchOnlyBanner de l'app (Localizable.xcstrings).
@@ -43,6 +46,21 @@ FRANCAIS_SEULEMENT = {
           "oficial tras la revisión jurídica.",
 }
 SOURCE_HEBERGEUR = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+# Politique de l'app (RG3) : DocumentVersion.privacyPolicy et sa date d'effet (UserConsent.swift), puis les
+# rubriques de LegalDocument.privacyPolicy, numérotées comme dans l'app. Le texte entier se compare avec
+# scripts/comparer-politique.py, qui lit les fichiers de l'app dans son checkout (dépôt privé).
+POLITIQUE_VERSION = "Version 1.2.0 · Entrée en vigueur le 2 décembre 2026"
+RUBRIQUES_POLITIQUE = (
+    "Qui est responsable de vos données ?",
+    "Pourquoi collectons-nous vos données ?",
+    "Quelles données sont collectées ?",
+    "Combien de temps conservons-nous vos données ?",
+    "Avec qui sont partagées vos données ?",
+    "Transferts hors de l'UE",
+    "Quels sont vos droits ?",
+    "Comment nous contacter ?",
+    "Réclamation auprès de la CNIL",
+)
 # Accueil de présentation, une page par langue (RG8).
 ACCUEIL = {"fr": "/", "en": "/en/", "es": "/es/"}
 # Photos d'Unsplash déjà utilisées par l'app (design/photo-credits.md de l'app) : photographe et page.
@@ -322,7 +340,10 @@ class TestAssistance(unittest.TestCase):
                     self.assertIn(f"<strong>{libelle}</strong>", p.brut)
                 # Un chemin par demande : export puis suppression, même chemin pour les deux rôles.
                 self.assertEqual(p.brut.count(f"<strong>{groupe}</strong>"), 2)
-                self.assertIn("/mentions-legales/", p.liens)
+                # Liens de la rubrique elle-même : le pied de page lie déjà ces pages sur tout le site.
+                textes_legaux = p.rubrique(TEXTES_LEGAUX[langue])
+                self.assertIn('href="/confidentialite/"', textes_legaux)
+                self.assertIn('href="/mentions-legales/"', textes_legaux)
 
     def test_selecteur_langue(self):  # RG7
         for langue in LANGUES:
@@ -330,6 +351,23 @@ class TestAssistance(unittest.TestCase):
                 attendus = [(CHEMINS["support"][l], l, "page" if l == langue else None)
                             for l in LANGUES]
                 self.assertEqual(page("support", langue).selecteur, attendus)
+
+
+class TestPolitique(unittest.TestCase):
+    def test_version_et_date(self):  # RG3
+        p = page("privacy-policy", "fr")
+        self.assertEqual(p.titre, "Politique de confidentialité · Coaching Pro")
+        self.assertIn(f"<h1>Politique de confidentialité</h1>\n<p>{POLITIQUE_VERSION}</p>", p.brut)
+
+    def test_rubriques_dans_l_ordre_de_l_app(self):  # RG3
+        p = page("privacy-policy", "fr")
+        self.assertEqual(re.findall(r"<h2>(.*?)</h2>", p.brut),
+                         [f"{i}. {titre}" for i, titre in enumerate(RUBRIQUES_POLITIQUE, start=1)])
+
+    def test_meme_delai_et_contact_que_l_assistance(self):  # RG4 : délai promis par la politique
+        texte = page("privacy-policy", "fr").texte
+        self.assertIn(f"Délai de réponse : {DELAI['fr']} (Art. 12 RGPD)", texte)
+        self.assertIn(f"Email : {CONTACT}", texte)
 
 
 class TestMentionsLegales(unittest.TestCase):

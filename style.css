@@ -57,7 +57,7 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .pied a:hover { color: var(--rouge-fonce); }
 .pied-marque { margin: 0; font-weight: 700; }
 
-/* Pages de texte : assistance, mentions légales, 404. */
+/* Pages de texte : assistance, politique de confidentialité, mentions légales, 404. */
 .page-texte main { max-width: 768px; }
 .page-texte h1 { font-size: clamp(32px, 5vw, 44px); margin: 24px 0 12px; }
 .page-texte h2 { font-size: 22px; margin: 40px 0 8px; }
@@ -65,6 +65,13 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .page-texte ul { padding-left: 22px; }
 .page-texte li { margin: 8px 0; }
 .page-texte li::marker { color: var(--rouge); }
+/* Politique de confidentialité : intertitres, définitions (durées, droits), puis les mentions de bas de document. */
+.page-texte h3 { font-size: 17px; line-height: 1.3; margin: 28px 0 4px; }
+.page-texte dl { margin: 16px 0; }
+.page-texte dt { margin-top: 14px; font-weight: 700; }
+.page-texte dd { margin: 2px 0 0; color: var(--texte-2); }
+.page-texte hr { margin: 48px 0 16px; border: 0; border-top: 1px solid var(--ligne); }
+.page-texte hr ~ p { color: var(--texte-2); font-size: 15px; }
 .autre-langue { margin: 24px 0 0; color: var(--texte-2); }
 .langue { margin: 0 0 6px; padding: 10px 14px; border-radius: 12px; background: var(--fond-doux); color: var(--texte-2); font-size: 15px; }
 

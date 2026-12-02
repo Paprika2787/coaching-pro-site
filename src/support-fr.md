@@ -24,4 +24,5 @@ Vous pouvez aussi faire ces demandes par e-mail, à {contact}.
 
 ## Textes légaux
 
+- [Politique de confidentialité](/confidentialite/)
 - [Mentions légales](/mentions-legales/)

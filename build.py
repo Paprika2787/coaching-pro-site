@@ -1,8 +1,9 @@
 """Genere les pages de coachingproapp.com, sans dependance : python3 build.py.
 
 - Accueil en francais, anglais et espagnol (/, /en/, /es/) depuis src/home.toml.
-- Pages de texte depuis src/*.md (titres, paragraphes, listes, liens, gras) : assistance
-  (fr, en, es) et mentions legales (fr), plus la page 404.
+- Pages de texte depuis src/*.md (titres, intertitres ###, paragraphes, listes, definitions
+  « terme » puis « : detail », filet ---, liens, gras) : assistance (fr, en, es), politique de
+  confidentialite (fr, recopiee de l'app) et mentions legales (fr), plus la page 404.
 
 Les marqueurs {editeur}, {hebergeur} et {contact} des sources sont remplaces par
 les valeurs de la table [legal] de .socle/projet.toml (une seule source).
@@ -26,12 +27,16 @@ PAGES = {
         "en": ("/en/support/", "Support"),
         "es": ("/es/soporte/", "Soporte"),
     },
+    "privacy-policy": {
+        "fr": ("/confidentialite/", "Politique de confidentialité"),
+    },
     "legal-notice": {
         "fr": ("/mentions-legales/", "Mentions légales"),
     },
 }
 # Libelle d'un lien vers une page en francais seulement, depuis une page en anglais ou en espagnol.
 FRENCH_ONLY_LABELS = {
+    "privacy-policy": {"en": "Privacy policy (in French)", "es": "Política de privacidad (en francés)"},
     "legal-notice": {"en": "Legal notice (in French)", "es": "Aviso legal (en francés)"},
 }
 # LegalFrenchOnlyBanner de l'app, en anglais et en espagnol (Localizable.xcstrings).
@@ -109,6 +114,16 @@ def to_html(markdown: str) -> str:
             flush(); parts.append(f"<h1>{inline(lines[0][2:].strip())}</h1>")
         elif lines[0].startswith("## "):
             flush(); parts.append(f"<h2>{inline(lines[0][3:].strip())}</h2>")
+        elif lines[0].startswith("### "):
+            flush(); parts.append(f"<h3>{inline(lines[0][4:].strip())}</h3>")
+        elif lines == ["---"]:
+            flush(); parts.append("<hr>")
+        elif (len(lines) % 2 == 0 and all(l.startswith(": ") for l in lines[1::2])
+              and not any(l.startswith(": ") for l in lines[0::2])):
+            # Definitions (duree de conservation, droit) : une ligne « terme », puis « : detail ».
+            flush(); parts.append("<dl>" + "".join(
+                f"<dt>{inline(term)}</dt><dd>{inline(detail[2:])}</dd>"
+                for term, detail in zip(lines[0::2], lines[1::2])) + "</dl>")
         elif all(l.startswith("- ") for l in lines):
             items.extend(inline(l[2:]) for l in lines); flush()
         else:

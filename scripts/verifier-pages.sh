@@ -22,6 +22,7 @@ es/index.html
 assistance/index.html
 en/support/index.html
 es/soporte/index.html
+confidentialite/index.html
 mentions-legales/index.html
 "
 
