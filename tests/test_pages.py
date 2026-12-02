@@ -72,7 +72,8 @@ PHOTOS = {
 # Captures de l'app (instantanés de ses tests) et icône de l'app. Aucune autre image n'est publiée :
 # en particulier aucune photo du kit SportScape, dont la licence interdit de redistribuer les fichiers.
 CAPTURES = {"assets/ecrans/programme-seances.webp", "assets/ecrans/programmes.webp",
-            "assets/ecrans/exercices.webp", "assets/ecrans/programmes-client.webp"}
+            "assets/ecrans/exercices.webp", "assets/ecrans/programmes-client.webp",
+            "assets/ecrans/facturation.webp", "assets/ecrans/statistiques.webp"}
 ICONES = {"favicon.png", "assets/icone.png"}
 POLICE = {"assets/fonts/manrope.ttf", "assets/fonts/OFL.txt"}
 # Empreinte SHA-256 de chaque image publiée (sans métadonnées) : une image remplacée sous le même nom,
@@ -82,9 +83,11 @@ EMPREINTES = {
     "assets/photos/saut-ecart.jpg": "3171c07534b99f2a8282426a1ce555dff5196674bbebf0179481419b739583d4",
     "assets/photos/squat-kettlebell.jpg": "80baec5162f54de3fdc5f8e3b2e184e4bf979375561a8237c7ead44213bf902c",
     "assets/ecrans/exercices.webp": "ca657bc4f97421432be22f60c6d7f9ee72e7180c8dab40c89e782d03132a3bed",
+    "assets/ecrans/facturation.webp": "cddbc513a1ff3a011d6fae94615b702ee7548dacfbd597815b2a7022d126b41a",
     "assets/ecrans/programme-seances.webp": "a33ba4d4b6f4f08b3a3b875ead638447f517bb5f332937e5640410a534494568",
     "assets/ecrans/programmes-client.webp": "71e890dd2253d5e2a2b4ee1644ec05ad261449f149b8e5e83e6c4d968127843b",
     "assets/ecrans/programmes.webp": "bcc87d845f0ebded344b39d076b73af509e20add94262d9b4080f83c2d4ed8e2",
+    "assets/ecrans/statistiques.webp": "b5a2e527513b9a909dc9defcf2c7e4125283272295a6e52b8b10895674d0b221",
     "favicon.png": "51ac4f08d84563ecd38ede232f242d7396a7aafef9e6023ac1a953db3c8e77f9",
     "assets/icone.png": "8981563f48db4fd3c796f727e2e1a2deec0480759d72e2a2ab5abe86882ca2f7",
 }
@@ -109,6 +112,8 @@ class Page(HTMLParser):
         self.brut = chemin.read_text(encoding="utf-8")
         self.feed(self.brut)
         self.texte = re.sub(r"\s+", " ", "".join(self._texte))
+        # Blocs séparés par une espace : un mot en fin de titre ne se colle pas au texte qui suit.
+        self.texte_separe = re.sub(r"\s+", " ", " ".join(self._texte))
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)

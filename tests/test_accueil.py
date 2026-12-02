@@ -1,0 +1,124 @@
+"""Contrôles des sections Facturation et Statistiques de l'accueil (carte 494 « Accueil du site :
+mettre en avant Statistiques et Facturation », commentaires RG). Les images publiées et leurs
+empreintes restent dans test_pages.py. Bibliothèque standard seulement.
+"""
+import html
+import re
+import tempfile
+import unittest
+from pathlib import Path
+
+from test_pages import ACCUEIL, CAPTURES, RACINE, Page, page_accueil
+
+# Deux dernières sections de fonctions de chaque accueil, dans l'ordre (RG6, RG7) : écran, titre, texte et
+# texte alternatif. Les captures montrent des montants : leur texte alternatif les dit « données d'exemple ».
+SECTIONS = {
+    "fr": (
+        ("facturation", "Vos devis et vos factures au même endroit",
+         "Créez un devis ou une facture, suivez son statut et partagez le PDF avec votre client.",
+         "Écran de l'app : la liste des factures et des devis, avec leur statut, avec des données d'exemple"),
+        ("statistiques", "Votre activité en chiffres",
+         "Séances, temps, clients actifs et chiffre d'affaires, sur 7 jours, 30 jours ou 12 mois.",
+         "Écran de l'app : les statistiques du coach sur 30 jours, avec des données d'exemple"),
+    ),
+    "en": (
+        ("facturation", "Your quotes and invoices in one place",
+         "Create a quote or an invoice, track its status and share the PDF with your client.",
+         "App screen (in French): the list of invoices and quotes, with their status, with sample data"),
+        ("statistiques", "Your activity in figures",
+         "Sessions, time, active clients and revenue, over 7 days, 30 days or 12 months.",
+         "App screen (in French): the coach's statistics over 30 days, with sample data"),
+    ),
+    "es": (
+        ("facturation", "Sus presupuestos y facturas en un mismo lugar",
+         "Cree un presupuesto o una factura, siga su estado y comparta el PDF con su cliente.",
+         "Pantalla de la app (en francés): la lista de facturas y presupuestos, con su estado, con datos de ejemplo"),
+        ("statistiques", "Su actividad en cifras",
+         "Sesiones, tiempo, clientes activos e ingresos, en 7 días, 30 días o 12 meses.",
+         "Pantalla de la app (en francés): las estadísticas del coach en 30 días, con datos de ejemplo"),
+    ),
+}
+# Textes interdits sur l'accueil (RG9). Paiement et abonnement : l'app est gratuite et aucun paiement n'y transite
+# (CGU de l'app). Facturation électronique : l'app ne la propose pas. « Payée », statut d'une facture,
+# « página » et « correo electrónico » restent permis.
+TEXTES_INTERDITS = {
+    "fr": r"\bpa(?:ie|ye|yant|yons)|abonne|\be-?factur|factur\w*\s+électronique",
+    "en": r"\bpaid\b|\bpay(?:ing|s|ment\w*)?\b|subscri|\be-?invoic|electronic\s+invoic",
+    "es": r"\bpag(?:o|a|ue)|suscri|\babono|\be-?factur|factur\w*\s+electrónica",
+}
+INTERDITS = (
+    ("fr", "Facturation électronique"), ("fr", "Paiement dans l'app"), ("fr", "Sans abonnement"),
+    ("fr", "Vos clients vous paient dans l'app"), ("fr", "Faites-vous payer"),
+    ("en", "In-app payments"), ("en", "Subscription"), ("en", "Electronic invoicing"), ("en", "Get paid in the app"),
+    ("es", "Pagos en la app"), ("es", "Suscripción"), ("es", "Facturación electrónica"),
+    ("es", "Sus clientes le pagan en la app"),
+)
+PERMIS = (("fr", "Facture payée, dans tous les pays"), ("en", "Your quotes and invoices in one place"),
+          ("es", "Invite a un cliente por correo electrónico desde esta página"))
+
+
+def textes_interdits(langue: str, page: Page) -> list[str]:
+    """Passages interdits du texte et des textes alternatifs d'une page."""
+    textes = [page.texte_separe, *(alt or "" for _, alt, _ in page.images)]
+    return [m.group(0) for texte in textes
+            for m in re.finditer(TEXTES_INTERDITS[langue], texte, re.IGNORECASE)]
+
+
+def blocs_webp(chemin: Path) -> list[str]:
+    """Types des blocs d'un fichier WebP (RIFF), dans l'ordre : « VP8 », « EXIF », « XMP »…"""
+    octets, position, blocs = chemin.read_bytes(), 12, []
+    while position + 8 <= len(octets):
+        taille = int.from_bytes(octets[position + 4:position + 8], "little")
+        blocs.append(octets[position:position + 4].decode("ascii").strip())
+        position += 8 + taille + taille % 2
+    return blocs
+
+
+class TestSectionsAccueil(unittest.TestCase):
+    def test_sections_facturation_et_statistiques(self):  # RG6, RG7, RG10
+        for langue, sections in SECTIONS.items():
+            brut = page_accueil(langue).brut
+            debut = brut.index("/assets/ecrans/programmes-client.webp")
+            for ecran, titre, texte, alt in sections:
+                with self.subTest(langue=langue, ecran=ecran):
+                    section = (f'<section class="fonction"><div class="fonction-texte"><h2>{html.escape(titre)}</h2>'
+                               f'<p>{html.escape(texte)}</p></div><figure class="telephone">'
+                               f'<img src="/assets/ecrans/{ecran}.webp" alt="{html.escape(alt)}" '
+                               f'width="390" height="844"></figure></section>')
+                    self.assertIn(section, brut)
+                    # Après les trois sections existantes, Facturation puis Statistiques.
+                    self.assertGreater(brut.index(section), debut)
+                    debut = brut.index(section)
+
+    def test_dimensions_des_captures(self):  # RG10
+        for langue in ACCUEIL:
+            brut = page_accueil(langue).brut
+            for capture in CAPTURES:
+                with self.subTest(langue=langue, capture=capture):
+                    self.assertRegex(brut, f'<img src="/{re.escape(capture)}" [^>]*width="390" height="844">')
+
+    def test_textes_interdits_sur_l_accueil(self):  # RG9
+        for langue in ACCUEIL:
+            with self.subTest(langue=langue):
+                self.assertEqual(textes_interdits(langue, page_accueil(langue)), [], f"accueil {langue}")
+
+    def test_textes_interdits_reconnus(self):  # RG9 : refus, en fin de titre, en début de texte, en texte alternatif
+        gabarits = ("<h2>{}</h2><p>Texte</p>", "<h2>Titre</h2><p>{}</p>", '<img src="/a.webp" alt="{}">')
+        with tempfile.TemporaryDirectory() as dossier:
+            fichier = Path(dossier) / "page.html"
+            for langue, texte in INTERDITS + PERMIS:
+                for gabarit in gabarits:
+                    with self.subTest(langue=langue, texte=texte, gabarit=gabarit):
+                        fichier.write_text(gabarit.format(html.escape(texte)), encoding="utf-8")
+                        self.assertEqual(bool(textes_interdits(langue, Page(fichier))), (langue, texte) in INTERDITS)
+
+    def test_captures_sans_metadonnees(self):  # RG11
+        for capture in sorted(CAPTURES):
+            with self.subTest(capture=capture):
+                blocs = blocs_webp(RACINE / capture)
+                self.assertTrue(blocs)
+                self.assertEqual(set(blocs) & {"EXIF", "XMP"}, set())
+
+
+if __name__ == "__main__":
+    unittest.main()
