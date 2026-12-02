@@ -1,0 +1,148 @@
+# Textes de la page d'accueil, par langue (/, /en/, /es/). Les fonctions décrites sont celles
+# de l'app, vérifiées sur ses écrans : aucune promesse ni chiffre en plus (conformité, point 13).
+# Les captures sont celles de l'app en français ; les photos viennent d'Unsplash (crédits dans
+# src/legal-notice-fr.md).
+
+[fr]
+titre = "Coaching Pro, l'app des coachs sportifs et de leurs clients"
+accroche = "Coachez vos clients, séance après séance."
+chapo = "Coaching Pro réunit vos clients, vos programmes et vos séances dans une app iOS. Vos clients suivent dans la même app les programmes que vous leur assignez."
+pastille = "Bientôt sur l'App Store"
+lien_assistance = "Une question ? Écrivez-nous"
+ecran_hero = "Écran de l'app : le programme Prise de force et ses séances, semaine par semaine"
+faits = ["App iOS", "En français, en anglais et en espagnol", "Export et suppression de vos données depuis l'app"]
+final_titre = "Une question avant de commencer ?"
+final_texte = "L'assistance répond à vos questions sur Coaching Pro, sur votre compte et sur vos données."
+final_bouton = "Contacter l'assistance"
+
+[[fr.cartes]]
+photo = "saut-ecart"
+titre = "Cardio Endurance"
+detail = "1 semaine · 3× / sem."
+alt = "Une sportive saute en écart, bras et jambes tendus"
+
+[[fr.cartes]]
+photo = "montees-genoux"
+titre = "Jambes en circuit"
+detail = "50 min · Circuit"
+alt = "Une sportive fait des montées de genoux dans une salle lumineuse"
+
+[[fr.cartes]]
+photo = "squat-kettlebell"
+titre = "Prise de force"
+detail = "8 semaines · 3× / sem."
+alt = "Une sportive fait un squat avec un kettlebell"
+
+[[fr.fonctions]]
+ecran = "programmes"
+titre = "Des programmes prêts à suivre"
+texte = "Composez des programmes sur plusieurs semaines, séance par séance, ou assignez un programme prêt à l'emploi. Chaque séance précise ses exercices et sa durée, et peut avoir un jour suggéré."
+alt = "Écran de l'app : la liste des programmes du coach"
+
+[[fr.fonctions]]
+ecran = "exercices"
+titre = "Une bibliothèque d'exercices illustrée"
+texte = "Des exercices prêts à l'emploi, avec photo et niveau, auxquels vous ajoutez les vôtres et leur équipement."
+alt = "Écran de l'app : la bibliothèque d'exercices"
+
+[[fr.fonctions]]
+ecran = "programmes-client"
+titre = "Vos clients suivent leurs séances dans la même app"
+texte = "Invitez un client par e-mail : il active son compte depuis votre invitation et retrouve les programmes que vous lui assignez."
+alt = "Écran de l'app côté client : les programmes assignés par le coach"
+
+[en]
+titre = "Coaching Pro, the app for fitness coaches and their clients"
+accroche = "Coach your clients, one session at a time."
+chapo = "Coaching Pro brings your clients, programs and sessions together in one iOS app. Your clients follow the programs you assign them in the same app."
+pastille = "Coming soon to the App Store"
+lien_assistance = "A question? Write to us"
+ecran_hero = "App screen (in French): the Strength gain program and its sessions, week by week"
+faits = ["iOS app", "In English, French and Spanish", "Export and delete your data from the app"]
+final_titre = "A question before you start?"
+final_texte = "Our support team answers your questions about Coaching Pro, your account and your data."
+final_bouton = "Contact support"
+
+[[en.cartes]]
+photo = "saut-ecart"
+titre = "Cardio Endurance"
+detail = "1 week · 3× / wk"
+alt = "A woman jumping into a split, arms and legs stretched out"
+
+[[en.cartes]]
+photo = "montees-genoux"
+titre = "Legs circuit"
+detail = "50 min · Circuit"
+alt = "A woman doing high knees in a bright gym"
+
+[[en.cartes]]
+photo = "squat-kettlebell"
+titre = "Strength gain"
+detail = "8 weeks · 3× / wk"
+alt = "A woman doing a squat with a kettlebell"
+
+[[en.fonctions]]
+ecran = "programmes"
+titre = "Programs ready to follow"
+texte = "Build programs over several weeks, session by session, or assign a ready-made program. Each session sets out its exercises and its length, and can have a suggested day."
+alt = "App screen (in French): the coach's list of programs"
+
+[[en.fonctions]]
+ecran = "exercices"
+titre = "An illustrated exercise library"
+texte = "Ready-made exercises with a photo and a level, to which you add your own, with their equipment."
+alt = "App screen (in French): the exercise library"
+
+[[en.fonctions]]
+ecran = "programmes-client"
+titre = "Your clients follow their sessions in the same app"
+texte = "Invite a client by email: they activate their account from your invitation and find the programs you assign them."
+alt = "App screen (in French), client side: the programs assigned by the coach"
+
+[es]
+titre = "Coaching Pro, la app de los entrenadores deportivos y sus clientes"
+accroche = "Entrene a sus clientes, sesión tras sesión."
+chapo = "Coaching Pro reúne a sus clientes, sus programas y sus sesiones en una app para iOS. Sus clientes siguen en la misma app los programas que usted les asigna."
+pastille = "Próximamente en el App Store"
+lien_assistance = "¿Una pregunta? Escríbanos"
+ecran_hero = "Pantalla de la app (en francés): el programa Ganancia de fuerza y sus sesiones, semana a semana"
+faits = ["App para iOS", "En español, francés e inglés", "Exportación y eliminación de sus datos desde la app"]
+final_titre = "¿Una pregunta antes de empezar?"
+final_texte = "El soporte responde a sus preguntas sobre Coaching Pro, su cuenta y sus datos."
+final_bouton = "Contactar con soporte"
+
+[[es.cartes]]
+photo = "saut-ecart"
+titre = "Cardio Resistencia"
+detail = "1 semana · 3× / sem."
+alt = "Una deportista salta en espagat, con brazos y piernas extendidos"
+
+[[es.cartes]]
+photo = "montees-genoux"
+titre = "Piernas en circuito"
+detail = "50 min · Circuito"
+alt = "Una deportista hace elevaciones de rodillas en un gimnasio luminoso"
+
+[[es.cartes]]
+photo = "squat-kettlebell"
+titre = "Ganancia de fuerza"
+detail = "8 semanas · 3× / sem."
+alt = "Una deportista hace una sentadilla con una pesa rusa"
+
+[[es.fonctions]]
+ecran = "programmes"
+titre = "Programas listos para seguir"
+texte = "Cree programas de varias semanas, sesión por sesión, o asigne un programa listo para usar. Cada sesión indica sus ejercicios y su duración, y puede tener un día sugerido."
+alt = "Pantalla de la app (en francés): la lista de programas del coach"
+
+[[es.fonctions]]
+ecran = "exercices"
+titre = "Una biblioteca de ejercicios ilustrada"
+texte = "Ejercicios listos para usar, con foto y nivel, a los que añade los suyos con su equipamiento."
+alt = "Pantalla de la app (en francés): la biblioteca de ejercicios"
+
+[[es.fonctions]]
+ecran = "programmes-client"
+titre = "Sus clientes siguen sus sesiones en la misma app"
+texte = "Invite a un cliente por correo electrónico: activa su cuenta desde su invitación y encuentra los programas que usted le asigna."
+alt = "Pantalla de la app (en francés), lado del cliente: los programas asignados por el coach"

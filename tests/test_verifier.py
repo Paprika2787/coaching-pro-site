@@ -60,12 +60,11 @@ class TestVerifierPages(unittest.TestCase):
         self.assertEqual(resultat.returncode, 0, resultat.stderr)
 
     def test_lien_interne_casse(self):
-        self.remplacer("build.py", '"<h1>Coaching Pro</h1>"',
-                       '"<h1><a href=\\"/assistancee\\">Coaching Pro</a></h1>"')
+        self.remplacer("build.py", 'class="bouton" href="/">', 'class="bouton" href="/accueill">')
         self.regenerer_et_indexer()  # seul le lien cassé reste en écart
         resultat = self.lancer()
         self.assertEqual(resultat.returncode, 1)
-        self.assertIn("lien interne cassé : index.html → /assistancee", resultat.stderr)
+        self.assertIn("lien interne cassé : 404.html → /accueill", resultat.stderr)
         self.assertNotIn("page pas à jour", resultat.stderr)
 
     def test_page_modifiee_a_la_main_puis_indexee(self):
@@ -83,6 +82,26 @@ class TestVerifierPages(unittest.TestCase):
         self.assertEqual(resultat.returncode, 1)
         self.assertIn("page attendue absente : es/soporte/index.html", resultat.stderr)
         self.assertNotIn("page pas à jour", resultat.stderr)
+
+    def test_photo_du_kit_refusee(self):  # RG8 : fichier du kit publié
+        (self.site / "assets" / "photos" / "photo-gym-bikes.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+        _git(self.site, "add", "-A")
+        resultat = subprocess.run(
+            ["python3", "-I", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_pages.py",
+             "-k", "test_images_publiees"],
+            cwd=self.site, env=ENV, capture_output=True, text=True)
+        self.assertEqual(resultat.returncode, 1)
+        self.assertIn("assets/photos/photo-gym-bikes.jpg", resultat.stderr)
+
+    def test_photo_du_kit_sous_le_nom_d_une_photo_creditee(self):  # RG8 : fichier du kit publié
+        (self.site / "assets" / "photos" / "saut-ecart.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+        _git(self.site, "add", "-A")
+        resultat = subprocess.run(
+            ["python3", "-I", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_pages.py",
+             "-k", "test_images_publiees"],
+            cwd=self.site, env=ENV, capture_output=True, text=True)
+        self.assertEqual(resultat.returncode, 1)
+        self.assertIn("image remplacée : assets/photos/saut-ecart.jpg", resultat.stderr)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,8 @@ cd "$(dirname "$0")/.." || exit 1
 # URL publiques saisies dans App Store Connect et liées par le site : un fichier par page.
 PAGES_ATTENDUES="
 index.html
+en/index.html
+es/index.html
 404.html
 assistance/index.html
 en/support/index.html
