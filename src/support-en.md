@@ -24,4 +24,5 @@ You can also make these requests by email, to {contact}.
 
 ## Legal documents
 
+- [Privacy policy (in French)](/confidentialite/)
 - [Legal notice (in French)](/mentions-legales/)

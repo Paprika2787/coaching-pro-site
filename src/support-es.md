@@ -24,4 +24,5 @@ También puede hacer estas solicitudes por correo electrónico, a {contact}.
 
 ## Documentos legales
 
+- [Política de privacidad (en francés)](/confidentialite/)
 - [Aviso legal (en francés)](/mentions-legales/)

@@ -7,6 +7,7 @@ paths:
   - "assets/**"
   - "404.html"
   - "assistance/**"
+  - "confidentialite/**"
   - "mentions-legales/**"
   - "en/**"
   - "es/**"
@@ -26,9 +27,15 @@ paths:
 - Une sorte de page avec la seule langue `fr` dans `PAGES` est un texte légal en français seulement : `build.py`
   y ajoute la phrase de `LegalFrenchOnlyBanner` en anglais et en espagnol (catalogue de l'app), et les pages en
   anglais et en espagnol y renvoient avec `hreflang="fr"` et un libellé qui le dit (`FRENCH_ONLY_LABELS`).
-- Éditeur, hébergeur du site, contact : jamais écrits en dur dans les sources, toujours `{editeur}`,
+- Éditeur, hébergeur du site, contact : jamais écrits en dur dans les sources (sauf la politique, plus bas), toujours `{editeur}`,
   `{hebergeur}`, `{contact}` (valeurs de `[legal]` du profil). `{hebergeur}` ne désigne que l'hébergeur du site
   (GitHub) : celui des données de l'app (Supabase) s'écrit à la main dans `src/legal-notice-fr.md`.
+- Politique de confidentialité (`src/privacy-policy-fr.md`) : recopie mot pour mot de `LegalDocument.privacyPolicy`
+  de l'app (rubriques numérotées, intertitres `###`, définitions « terme » puis « : détail », notes après `---`),
+  sous la ligne « Version … · Entrée en vigueur le … » de `DocumentVersion` ; seul `{contact}` y est un marqueur,
+  l'éditeur s'y écrit comme dans l'app. Nouvelle version dans l'app : recopier, régénérer, mettre à jour
+  `POLITIQUE_VERSION` et `RUBRIQUES_POLITIQUE` de `tests/test_pages.py`, puis `scripts/comparer-politique.py`
+  sur les fichiers d'`origin/main` de l'app doit répondre ✓ (commande dans `CLAUDE.md`).
 - Libellés de l'app (onglet, lignes de menu, groupe) : recopiés de `Localizable.xcstrings` de l'app (dépôt
   privé), en gras, et vérifiés par `tests/test_pages.py` ; un libellé changé dans l'app se change ici aussi.
 - Aucune ressource d'un autre domaine (police, script, image, mesure d'audience) : tout est servi par le site
