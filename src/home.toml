@@ -2,6 +2,8 @@
 # de l'app, vérifiées sur ses écrans : aucune promesse ni chiffre en plus (conformité, point 13).
 # Les captures sont celles de l'app en français ; les photos viennent d'Unsplash (crédits dans
 # src/legal-notice-fr.md).
+# « Le jour idéal » (programmes, trois langues) : formulation choisie par l'éditeur le 2 déc. 2026 (carte 486),
+# à ne pas changer sans son accord.
 
 [fr]
 titre = "Coaching Pro, l'app des coachs sportifs et de leurs clients"
@@ -36,19 +38,19 @@ alt = "Une sportive fait un squat avec un kettlebell"
 [[fr.fonctions]]
 ecran = "programmes"
 titre = "Des programmes prêts à suivre"
-texte = "Composez des programmes sur plusieurs semaines, séance par séance, ou assignez un programme prêt à l'emploi. Chaque séance précise ses exercices et sa durée, et peut avoir un jour suggéré."
+texte = "Composez des programmes sur plusieurs semaines, séance par séance, ou assignez un programme prêt à l'emploi. Chaque séance précise ses exercices, sa durée et peut vous suggérer le jour idéal pour la réaliser."
 alt = "Écran de l'app : la liste des programmes du coach"
 
 [[fr.fonctions]]
 ecran = "exercices"
 titre = "Une bibliothèque d'exercices illustrée"
-texte = "Des exercices prêts à l'emploi, avec photo et niveau, auxquels vous ajoutez les vôtres et leur équipement."
+texte = "Retrouvez une bibliothèque d'exercices illustrés prête à l'emploi, que vous pouvez compléter."
 alt = "Écran de l'app : la bibliothèque d'exercices"
 
 [[fr.fonctions]]
 ecran = "programmes-client"
 titre = "Vos clients suivent leurs séances dans la même app"
-texte = "Invitez un client par e-mail : il active son compte depuis votre invitation et retrouve les programmes que vous lui assignez."
+texte = "Invitez un client par e-mail : il active son compte depuis votre invitation et retrouve les programmes que vous lui avez assignés."
 alt = "Écran de l'app côté client : les programmes assignés par le coach"
 
 [en]
@@ -84,19 +86,19 @@ alt = "A woman doing a squat with a kettlebell"
 [[en.fonctions]]
 ecran = "programmes"
 titre = "Programs ready to follow"
-texte = "Build programs over several weeks, session by session, or assign a ready-made program. Each session sets out its exercises and its length, and can have a suggested day."
+texte = "Build programs over several weeks, session by session, or assign a ready-made program. Each session sets out its exercises and its length, and can suggest the ideal day to do it."
 alt = "App screen (in French): the coach's list of programs"
 
 [[en.fonctions]]
 ecran = "exercices"
 titre = "An illustrated exercise library"
-texte = "Ready-made exercises with a photo and a level, to which you add your own, with their equipment."
+texte = "Find a ready-to-use library of illustrated exercises, which you can add to."
 alt = "App screen (in French): the exercise library"
 
 [[en.fonctions]]
 ecran = "programmes-client"
 titre = "Your clients follow their sessions in the same app"
-texte = "Invite a client by email: they activate their account from your invitation and find the programs you assign them."
+texte = "Invite a client by email: they activate their account from your invitation and find the programs you have assigned them."
 alt = "App screen (in French), client side: the programs assigned by the coach"
 
 [es]
@@ -132,17 +134,17 @@ alt = "Una deportista hace una sentadilla con una pesa rusa"
 [[es.fonctions]]
 ecran = "programmes"
 titre = "Programas listos para seguir"
-texte = "Cree programas de varias semanas, sesión por sesión, o asigne un programa listo para usar. Cada sesión indica sus ejercicios y su duración, y puede tener un día sugerido."
+texte = "Cree programas de varias semanas, sesión por sesión, o asigne un programa listo para usar. Cada sesión indica sus ejercicios y su duración, y puede sugerirle el día ideal para realizarla."
 alt = "Pantalla de la app (en francés): la lista de programas del coach"
 
 [[es.fonctions]]
 ecran = "exercices"
 titre = "Una biblioteca de ejercicios ilustrada"
-texte = "Ejercicios listos para usar, con foto y nivel, a los que añade los suyos con su equipamiento."
+texte = "Encuentre una biblioteca de ejercicios ilustrados lista para usar, que usted puede ampliar con los suyos."
 alt = "Pantalla de la app (en francés): la biblioteca de ejercicios"
 
 [[es.fonctions]]
 ecran = "programmes-client"
 titre = "Sus clientes siguen sus sesiones en la misma app"
-texte = "Invite a un cliente por correo electrónico: activa su cuenta desde su invitación y encuentra los programas que usted le asigna."
+texte = "Invite a un cliente por correo electrónico: activa su cuenta desde su invitación y encuentra los programas que usted le ha asignado."
 alt = "Pantalla de la app (en francés), lado del cliente: los programas asignados por el coach"
