@@ -53,6 +53,18 @@ titre = "Vos clients suivent leurs séances dans la même app"
 texte = "Invitez un client par e-mail : il active son compte depuis votre invitation et retrouve les programmes que vous lui avez assignés."
 alt = "Écran de l'app côté client : les programmes assignés par le coach"
 
+[[fr.fonctions]]
+ecran = "facturation"
+titre = "Vos devis et vos factures au même endroit"
+texte = "Créez un devis ou une facture, suivez son statut et partagez le PDF avec votre client."
+alt = "Écran de l'app : la liste des factures et des devis, avec leur statut, avec des données d'exemple"
+
+[[fr.fonctions]]
+ecran = "statistiques"
+titre = "Votre activité en chiffres"
+texte = "Séances, temps, clients actifs et chiffre d'affaires, sur 7 jours, 30 jours ou 12 mois."
+alt = "Écran de l'app : les statistiques du coach sur 30 jours, avec des données d'exemple"
+
 [en]
 titre = "Coaching Pro, the app for fitness coaches and their clients"
 accroche = "Coach your clients, one session at a time."
@@ -101,6 +113,18 @@ titre = "Your clients follow their sessions in the same app"
 texte = "Invite a client by email: they activate their account from your invitation and find the programs you have assigned them."
 alt = "App screen (in French), client side: the programs assigned by the coach"
 
+[[en.fonctions]]
+ecran = "facturation"
+titre = "Your quotes and invoices in one place"
+texte = "Create a quote or an invoice, track its status and share the PDF with your client."
+alt = "App screen (in French): the list of invoices and quotes, with their status, with sample data"
+
+[[en.fonctions]]
+ecran = "statistiques"
+titre = "Your activity in figures"
+texte = "Sessions, time, active clients and revenue, over 7 days, 30 days or 12 months."
+alt = "App screen (in French): the coach's statistics over 30 days, with sample data"
+
 [es]
 titre = "Coaching Pro, la app de los entrenadores deportivos y sus clientes"
 accroche = "Entrene a sus clientes, sesión tras sesión."
@@ -148,3 +172,15 @@ ecran = "programmes-client"
 titre = "Sus clientes siguen sus sesiones en la misma app"
 texte = "Invite a un cliente por correo electrónico: activa su cuenta desde su invitación y encuentra los programas que usted le ha asignado."
 alt = "Pantalla de la app (en francés), lado del cliente: los programas asignados por el coach"
+
+[[es.fonctions]]
+ecran = "facturation"
+titre = "Sus presupuestos y facturas en un mismo lugar"
+texte = "Cree un presupuesto o una factura, siga su estado y comparta el PDF con su cliente."
+alt = "Pantalla de la app (en francés): la lista de facturas y presupuestos, con su estado, con datos de ejemplo"
+
+[[es.fonctions]]
+ecran = "statistiques"
+titre = "Su actividad en cifras"
+texte = "Sesiones, tiempo, clientes activos e ingresos, en 7 días, 30 días o 12 meses."
+alt = "Pantalla de la app (en francés): las estadísticas del coach en 30 días, con datos de ejemplo"

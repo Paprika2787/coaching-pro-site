@@ -42,6 +42,9 @@ paths:
   (`assets/`, `style.css`, `favicon.png`), y compris la police Manrope (`@font-face` local) ; `tests/test_pages.py`
   vérifie que chaque ressource est un chemin local qui existe.
 - Accueil (`src/home.toml`) : il ne décrit que ce que l'app fait, vérifié sur ses écrans, sans chiffre ni promesse
-  (point 13 de la conformité).
+  (point 13 de la conformité). Un libellé de l'app qui contient un chiffre (période « 7 jours », « 30 jours »,
+  « 12 mois ») n'est pas une promesse : il est admis tel quel.
+- Accueil, textes et textes alternatifs : ni paiement dans l'app, ni abonnement, ni facturation électronique (CGU :
+  app gratuite, aucun paiement n'y transite) ; `tests/test_accueil.py` le vérifie en fr, en et es.
 - Publication : `_config.yml` exclut de GitHub Pages tout ce qui n'est pas le site ; un fichier ajouté hors
   des pages (source, outil, note) y entre.

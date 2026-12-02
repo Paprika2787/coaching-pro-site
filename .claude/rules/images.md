@@ -22,5 +22,7 @@ paths:
 - Aucune métadonnée dans une image publiée (Exif, XMP, 8BIM, bloc PNG `eXIf`) : JPEG réencodé par
   `ffmpeg -map_metadata -1`, blocs de métadonnées retirés des PNG.
 - Une image porte ses dimensions dans le HTML (`width`, `height`) et un texte alternatif dans la langue de la page ;
-  une capture de l'app (en français) le dit en anglais et en espagnol (« in French », « en francés »).
+  une capture de l'app (en français) le dit en anglais et en espagnol (« in French », « en francés »). Une capture
+  qui montre des montants ou des statistiques les dit « données d'exemple » (« with sample data », « con datos de
+  ejemplo »), pour ne pas se lire comme un résultat promis.
 - Photos réduites à 960 px de côté (JPEG qualité 78), captures en WebP (`cwebp -q 88`) recadrées en 390 × 844.
