@@ -1,5 +1,5 @@
 # coaching-pro-site
 
-Pages publiques de [Coaching Pro](https://coachingproapp.com) : assistance (français, anglais, espagnol) et mentions légales (français). Publiées par GitHub Pages.
+Site public de [Coaching Pro](https://coachingproapp.com) : présentation de l'app et assistance (français, anglais, espagnol), mentions légales (français). Publié par GitHub Pages.
 
-Les textes vivent dans `src/*.md` ; `python3 build.py` génère toutes les pages, accueil et 404 comprises. `bash scripts/verifier-pages.sh` contrôle les pages générées.
+Les textes vivent dans `src/home.toml` (accueil) et `src/*.md` ; `python3 build.py` génère toutes les pages, 404 comprise. `bash scripts/verifier-pages.sh` contrôle les pages générées.

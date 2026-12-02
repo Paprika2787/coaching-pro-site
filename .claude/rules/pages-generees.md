@@ -3,6 +3,8 @@ paths:
   - "build.py"
   - "src/**"
   - "index.html"
+  - "style.css"
+  - "assets/**"
   - "404.html"
   - "assistance/**"
   - "mentions-legales/**"
@@ -15,8 +17,8 @@ paths:
 
 # Pages générées
 
-- Toutes les pages HTML (accueil et 404 comprises) sortent de `python3 build.py` : on modifie `src/*.md` ou
-  `build.py`, jamais la page HTML à la main (la prochaine régénération l'écraserait, et `verifier-pages.sh` la
+- Toutes les pages HTML (accueils et 404 comprises) sortent de `python3 build.py` : on modifie `src/home.toml`,
+  `src/*.md` ou `build.py`, jamais la page HTML à la main (la prochaine régénération l'écraserait, et `verifier-pages.sh` la
   signale).
 - Le chemin d'une page est une URL saisie dans App Store Connect : il ne change pas. Une page ajoutée entre dans
   `PAGES` de `build.py`, dans `PAGES_ATTENDUES` de `scripts/verifier-pages.sh` et dans `CHEMINS` de
@@ -29,7 +31,10 @@ paths:
   (GitHub) : celui des données de l'app (Supabase) s'écrit à la main dans `src/legal-notice-fr.md`.
 - Libellés de l'app (onglet, lignes de menu, groupe) : recopiés de `Localizable.xcstrings` de l'app (dépôt
   privé), en gras, et vérifiés par `tests/test_pages.py` ; un libellé changé dans l'app se change ici aussi.
-- Aucune ressource d'un autre domaine (police, script, image, mesure d'audience) : polices du système, une seule
-  feuille de style locale ; `tests/test_pages.py` le vérifie.
+- Aucune ressource d'un autre domaine (police, script, image, mesure d'audience) : tout est servi par le site
+  (`assets/`, `style.css`, `favicon.png`), y compris la police Manrope (`@font-face` local) ; `tests/test_pages.py`
+  vérifie que chaque ressource est un chemin local qui existe.
+- Accueil (`src/home.toml`) : il ne décrit que ce que l'app fait, vérifié sur ses écrans, sans chiffre ni promesse
+  (point 13 de la conformité).
 - Publication : `_config.yml` exclut de GitHub Pages tout ce qui n'est pas le site ; un fichier ajouté hors
   des pages (source, outil, note) y entre.

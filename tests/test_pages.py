@@ -6,6 +6,7 @@ catalogue de l'app (Localizable.xcstrings, dépôt privé). Bibliothèque standa
 Les commentaires RG renvoient à la carte 486 « Pages publiques : politique, assistance et
 mentions en ligne ».
 """
+import hashlib
 import os
 import re
 import subprocess
@@ -42,6 +43,39 @@ FRANCAIS_SEULEMENT = {
           "oficial tras la revisión jurídica.",
 }
 SOURCE_HEBERGEUR = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+# Accueil de présentation, une page par langue (RG8).
+ACCUEIL = {"fr": "/", "en": "/en/", "es": "/es/"}
+# Photos d'Unsplash déjà utilisées par l'app (design/photo-credits.md de l'app) : photographe et page.
+PHOTOS = {
+    "assets/photos/saut-ecart.jpg": ("Luke Aguaita", "https://unsplash.com/photos/SsEVyFwqups"),
+    "assets/photos/montees-genoux.jpg": ("Julia Rekamie", "https://unsplash.com/photos/2aHSA17X17c"),
+    "assets/photos/squat-kettlebell.jpg": ("Meagan Stone", "https://unsplash.com/photos/r951FqxHTao"),
+}
+# Captures de l'app (instantanés de ses tests) et icône de l'app. Aucune autre image n'est publiée :
+# en particulier aucune photo du kit SportScape, dont la licence interdit de redistribuer les fichiers.
+CAPTURES = {"assets/ecrans/programme-seances.webp", "assets/ecrans/programmes.webp",
+            "assets/ecrans/exercices.webp", "assets/ecrans/programmes-client.webp"}
+ICONES = {"favicon.png", "assets/icone.png"}
+POLICE = {"assets/fonts/manrope.ttf", "assets/fonts/OFL.txt"}
+# Empreinte SHA-256 de chaque image publiée (sans métadonnées) : une image remplacée sous le même nom,
+# par exemple une photo du kit renommée, fait échouer test_images_publiees.
+EMPREINTES = {
+    "assets/photos/montees-genoux.jpg": "a5551b6fc2591655791b1500b976c2a6eba1c951e6f6ce40138f3b83e0e24a1b",
+    "assets/photos/saut-ecart.jpg": "3171c07534b99f2a8282426a1ce555dff5196674bbebf0179481419b739583d4",
+    "assets/photos/squat-kettlebell.jpg": "80baec5162f54de3fdc5f8e3b2e184e4bf979375561a8237c7ead44213bf902c",
+    "assets/ecrans/exercices.webp": "ca657bc4f97421432be22f60c6d7f9ee72e7180c8dab40c89e782d03132a3bed",
+    "assets/ecrans/programme-seances.webp": "a33ba4d4b6f4f08b3a3b875ead638447f517bb5f332937e5640410a534494568",
+    "assets/ecrans/programmes-client.webp": "71e890dd2253d5e2a2b4ee1644ec05ad261449f149b8e5e83e6c4d968127843b",
+    "assets/ecrans/programmes.webp": "bcc87d845f0ebded344b39d076b73af509e20add94262d9b4080f83c2d4ed8e2",
+    "favicon.png": "51ac4f08d84563ecd38ede232f242d7396a7aafef9e6023ac1a953db3c8e77f9",
+    "assets/icone.png": "8981563f48db4fd3c796f727e2e1a2deec0480759d72e2a2ab5abe86882ca2f7",
+}
+# Accroche de chaque accueil, dans sa langue (src/home.toml).
+ACCROCHES = {
+    "fr": "Coachez vos clients, séance après séance.",
+    "en": "Coach your clients, one session at a time.",
+    "es": "Entrene a sus clientes, sesión tras sesión.",
+}
 
 
 class Page(HTMLParser):
@@ -51,6 +85,7 @@ class Page(HTMLParser):
         super().__init__()
         self.langue, self.titre, self.liens, self.pied, self.selecteur = None, "", [], [], []
         self.pied_hreflang, self.ressources, self.balises, self.paragraphes_langue = [], [], set(), {}
+        self.images = []
         self._dans = {"title": False, "footer": False, "header": False}
         self._texte, self._p_langue = [], None
         self.brut = chemin.read_text(encoding="utf-8")
@@ -74,6 +109,8 @@ class Page(HTMLParser):
         for attribut in ("src", "srcset", "data", "poster"):
             if attribut in a:
                 self.ressources.append(a[attribut])
+        if tag == "img":
+            self.images.append((a.get("src"), a.get("alt"), self._dans["header"]))
         if tag == "link" and "href" in a:
             self.ressources.append(a["href"])
         if tag == "p" and "lang" in a:
@@ -102,11 +139,15 @@ class Page(HTMLParser):
 
 
 def fichier(url: str) -> Path:
-    return RACINE / url.strip("/") / "index.html"
+    return RACINE / url.strip("/") / "index.html" if url.strip("/") else RACINE / "index.html"
 
 
 def page(sorte: str, langue: str) -> Page:
     return Page(fichier(CHEMINS[sorte][langue]))
+
+
+def page_accueil(langue: str) -> Page:
+    return Page(fichier(ACCUEIL[langue]))
 
 
 def legal() -> dict:
@@ -127,8 +168,9 @@ def exclusions_jekyll() -> set[str]:
 
 
 def toutes_les_pages():
-    """(langue de la page, Page) pour l'accueil, la 404 et chaque page de CHEMINS."""
-    yield "fr", Page(RACINE / "index.html")
+    """(langue de la page, Page) pour les trois accueils, la 404 et chaque page de CHEMINS."""
+    for langue, url in ACCUEIL.items():
+        yield langue, Page(fichier(url))
     yield "fr", Page(RACINE / "404.html")
     for sorte, langues in CHEMINS.items():
         for langue in langues:
@@ -142,18 +184,52 @@ def pied_attendu(langue: str) -> list[str]:
 
 class TestAccueil(unittest.TestCase):
     def test_accueil_lie_toutes_les_pages(self):
-        liens = set(Page(RACINE / "index.html").liens)
-        attendus = {url for chemins in CHEMINS.values() for url in chemins.values()}
-        self.assertEqual(len(attendus), 4)
-        self.assertLessEqual(attendus, liens, sorted(attendus - liens))
+        for langue, url in ACCUEIL.items():
+            with self.subTest(langue=langue):
+                liens = set(page_accueil(langue).liens)
+                attendus = {chemins.get(langue, chemins["fr"]) for chemins in CHEMINS.values()}
+                attendus |= set(ACCUEIL.values())
+                self.assertLessEqual(attendus, liens, sorted(attendus - liens))
 
     def test_titres(self):
-        self.assertEqual(Page(RACINE / "index.html").titre, "Coaching Pro")
         self.assertEqual(Page(RACINE / "404.html").titre, "Page introuvable · Coaching Pro")
         for langue, p in toutes_les_pages():
             with self.subTest(titre=p.titre):
-                self.assertTrue(p.titre.endswith("Coaching Pro"))
+                self.assertIn("Coaching Pro", p.titre)
                 self.assertEqual(p.langue, langue)
+
+    def test_presentation_dans_les_trois_langues(self):  # RG8
+        for langue in ACCUEIL:
+            p = page_accueil(langue)
+            with self.subTest(langue=langue):
+                self.assertEqual(p.langue, langue)
+                self.assertIn(f"<h1>{ACCROCHES[langue]}</h1>", p.brut)
+                self.assertEqual(p.selecteur, [(url, l, "page" if l == langue else None)
+                                               for l, url in ACCUEIL.items()])
+                contenu = [(src, alt) for src, alt, en_tete in p.images if not en_tete]
+                self.assertEqual({src.lstrip("/") for src, _ in contenu}, set(PHOTOS) | CAPTURES)
+                for src, alt in contenu:
+                    self.assertTrue(alt and alt.strip(), f"texte alternatif vide : {src}")
+                # Captures en français : les pages en anglais et en espagnol le disent dans le texte alternatif.
+                if langue != "fr":
+                    for src, alt in contenu:
+                        if src.lstrip("/") in CAPTURES:
+                            self.assertIn({"en": "in French", "es": "en francés"}[langue], alt)
+
+    def test_credits_des_photos(self):  # RG8
+        mentions = page("legal-notice", "fr")
+        credits = mentions.rubrique("Crédits")
+        for photo, (auteur, url) in PHOTOS.items():
+            with self.subTest(photo=photo):
+                self.assertTrue((RACINE / photo).is_file())
+                self.assertIn(auteur, credits)
+                self.assertIn(f'href="{url}"', credits)
+        self.assertIn('href="https://unsplash.com/license"', credits)
+        # Photos visibles dans les captures : la vignette « Pompes » (Unsplash) et le kit SportScape.
+        self.assertIn("Vitaly Gariev", credits)
+        self.assertIn('href="https://unsplash.com/photos/JLhZ0kvpMx4"', credits)
+        self.assertIn("Pixlayer", credits)
+        self.assertIn('href="/assets/fonts/OFL.txt"', credits)
 
 
 class TestGabarit(unittest.TestCase):
@@ -171,11 +247,34 @@ class TestGabarit(unittest.TestCase):
             with self.subTest(titre=p.titre):
                 self.assertNotIn("script", p.balises)
                 self.assertNotIn("iframe", p.balises)
-                self.assertNotIn("img", p.balises)
-                self.assertEqual(p.ressources, ["/style.css"])
                 self.assertNotRegex(p.brut, r"\sstyle=|<style")
+                self.assertIn("/style.css", p.ressources)
+                for ressource in p.ressources:
+                    # Servie par le site : chemin local, jamais un autre domaine (ni //hôte).
+                    self.assertRegex(ressource, r"^/[^/]")
+                    self.assertTrue((RACINE / ressource.lstrip("/")).is_file(), ressource)
         css = (RACINE / "style.css").read_text(encoding="utf-8")
-        self.assertNotRegex(css, r"url\(|@import|@font-face")
+        self.assertNotIn("@import", css)
+        for url in re.findall(r"url\(([^)]*)\)", css):
+            with self.subTest(url=url):
+                chemin = url.strip("\"' ")
+                self.assertRegex(chemin, r"^/[^/]")
+                self.assertTrue((RACINE / chemin.lstrip("/")).is_file(), chemin)
+
+    def test_images_publiees(self):  # RG8 : fichier du kit publié
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        fichiers = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=RACINE, env=env,
+                                  check=True, capture_output=True, text=True).stdout.split()
+        images = {f for f in fichiers
+                  if re.search(r"\.(png|jpe?g|webp|gif|svg|avif|heic)$", f, re.IGNORECASE)}
+        self.assertEqual(images - (set(PHOTOS) | CAPTURES | ICONES), set(),
+                         "image publiée hors des photos créditées, des captures et des icônes")
+        self.assertEqual((set(PHOTOS) | CAPTURES | ICONES) - images, set())
+        self.assertEqual(set(EMPREINTES), set(PHOTOS) | CAPTURES | ICONES)
+        for image, empreinte in EMPREINTES.items():
+            with self.subTest(image=image):
+                self.assertEqual(hashlib.sha256((RACINE / image).read_bytes()).hexdigest(), empreinte,
+                                 f"image remplacée : {image}")
 
     def test_seule_adresse_email(self):  # RG4 : contact absent ou différent du profil
         self.assertEqual(legal()["contact"], CONTACT)
@@ -196,8 +295,9 @@ class TestGabarit(unittest.TestCase):
         exclus = exclusions_jekyll()
         self.assertEqual(exclus, {"src/", "tests/", "scripts/", "build.py", "README.md", "CLAUDE.md"})
         self.assertFalse((RACINE / ".nojekyll").exists())
-        site = {"index.html", "404.html", "style.css", "CNAME"}
+        site = {"index.html", "en/index.html", "es/index.html", "404.html", "style.css", "CNAME"}
         site |= {url.strip("/") + "/index.html" for chemins in CHEMINS.values() for url in chemins.values()}
+        site |= set(PHOTOS) | CAPTURES | ICONES | POLICE
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         suivis = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=RACINE, env=env,
                                 check=True, capture_output=True, text=True).stdout.split()
@@ -261,6 +361,17 @@ class TestMentionsLegales(unittest.TestCase):
         for cle in ("editeur", "contact", "hebergeur"):
             with self.subTest(cle=cle):
                 self.assertIn(legal()[cle], texte)
+
+
+class TestPageIntrouvable(unittest.TestCase):
+    def test_404_dans_les_trois_langues(self):
+        p = Page(RACINE / "404.html")
+        self.assertEqual(p.langue, "fr")
+        self.assertEqual(set(p.paragraphes_langue), {"en", "es"})
+        self.assertIn("Page not found", p.paragraphes_langue["en"])
+        self.assertIn("Página no encontrada", p.paragraphes_langue["es"])
+        for url in ACCUEIL.values():
+            self.assertIn(url, p.liens)
 
 
 class TestFrancaisSeulement(unittest.TestCase):
