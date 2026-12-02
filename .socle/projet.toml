@@ -1,0 +1,68 @@
+# Profil de projet socle de coaching-pro-site, site public de Coaching Pro (carte 486, 2 déc. 2026).
+
+[projet]
+nom = "coaching-pro-site"            # obligatoire
+repo = "Paprika2787/coaching-pro-site"
+notion_projet = "https://app.notion.com/p/33fb2c4f036d8023b12cca7c75987937"   # projet Coaching Pro (même produit)
+carte_conformite = "https://app.notion.com/p/429b2c4f036d8157970fe4b62fb6239a"   # 485, celle de Coaching Pro
+sentry_projet = "aucun"   # site statique, pas de projet Sentry
+# figma = ""
+langues = ["fr", "en", "es"]   # celles de l'app ; politique et mentions en français seulement
+# insecable_permis = []   # fichiers où l'espace insécable réelle est voulue (ex. ["locales/*.json"] ; `*` traverse `/`) ; ailleurs refusée
+public = true   # dépôt public : ni CI GitHub du socle (privé), ni adresse personnelle dans les commits
+
+[stack]
+type = "web"
+# ressource = ""
+# dependances = ""   # installe les paquets en tête de --all, local et CI (ex. "npm ci", "flutter pub get")
+# format = ""
+# lint = ""
+build = "python3 build.py"   # pages HTML depuis src/*.md
+tests = "bash scripts/verifier-pages.sh"   # pages à jour dans l'index git, pages attendues, liens, tests/
+# tests_cibles = ""
+# extra = []
+
+# [supabase]
+# actif = false
+# ports = 559       # obligatoire si actif = true : préfixe à 3 chiffres, unique sur la machine (544 = ports 544xx)
+# mode_migration = "sql-editor-repair"   # ou "db-push"
+# projet_prod = ""
+# tests_db = false
+# edge_functions = false   # deno fmt, lint, check et test ; une fonction avec son deno.json est vérifiée depuis son dossier
+
+# [e2e]
+# outil = ""
+# commande = ""
+# simulateur = ""   # nom ou UDID ; la commande le reçoit dans $SOCLE_E2E_SIMULATEUR
+# emulateur = ""   # AVD Android : socle ci --flows … --plateforme android le démarre si aucun émulateur n'est branché ; la commande le reçoit dans $SOCLE_E2E_EMULATEUR, et la plateforme dans $SOCLE_E2E_PLATEFORME
+# rapport = ""   # rapport JUnit écrit par les flows (maestro test --format junit --output …) : un ✓ ou ✗ par flow
+# installation = ""   # lancée avant les flows (pas en --rapide) : démarrer le simulateur, construire et installer l'app
+# commande_rapide = ""   # mêmes flows sans build ni teardown de départ, avec {flows} : socle ci --flows … --rapide
+# cibles = []   # fichiers qui fixent la cible des tests (ex. ["maestro/.env.local"]) : socle doctor --e2e
+
+[ci_github]
+runner = "ubuntu"   # dépôt public (public = true) : pas de CI GitHub du socle
+# preparation = []
+# secrets = []     # secrets GitHub transmis aux commandes en CI (ex. ["SUPABASE_URL"]) ; absent : tous
+
+# [git]
+# pre_push_etapes = []   # vide = toutes les étapes de --all
+
+# [secrets]
+# fichiers = []   # chemins exacts, ou noms (joker permis) valables à toute profondeur, comme dans .gitignore
+# autorises = []   # fichiers entiers exemptés : préférer [[secrets.exemptions]]
+#
+# Un faux positif vérifié, recopié depuis la sortie de l'étape secrets :
+# [[secrets.exemptions]]
+# fichier = "design/tokens.json"
+# motif = "gitleaks:generic-api-key"
+# empreinte = "3f9a1c0b7e2d"
+# raison = "clé publique du fichier Figma"
+# (sans `fichier` : la valeur est exemptée dans tous les fichiers, ex. l'URL publique de prod)
+
+[legal]   # éditeur professionnel (EI, LCEN art. 1-1, I) ; mêmes éditeur et contact que [legal] de coaching-pro
+editeur = "Daclinat Patrick EI"
+contact = "tdzrk@proton.me"   # celui de l'app et de sa politique (cadrage de la carte 486)
+# Hébergeur du site seul (GitHub Pages), d'après la déclaration de confidentialité de GitHub, qui ne publie pas de
+# téléphone ; l'hébergeur des données de l'app (Supabase) s'écrit à la main dans src/legal-notice-fr.md.
+hebergeur = "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107"
