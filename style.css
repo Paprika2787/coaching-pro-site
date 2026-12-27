@@ -145,10 +145,11 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .video li span { display: block; color: var(--texte-2); }
 
 .note-captures { margin: 56px 0 0; color: var(--texte-2); font-size: 15px; text-align: center; }
-.fonctions { display: grid; gap: 24px; margin-top: 16px; }
+.fonctions { display: grid; margin-top: 16px; }
+.fonction + .fonction { margin-top: 24px; }
 .fonction { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center;
   padding: 56px 64px; border-radius: 40px; background: var(--fond-doux); }
-.fonction:nth-child(even) .fonction-texte { order: 2; }
+.fonction:nth-of-type(even) .fonction-texte { order: 2; }
 .fonction h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; margin: 0 0 16px; }
 .fonction p { margin: 0; max-width: 30em; color: var(--texte-2); font-size: 18px; }
 .fonction .telephone { width: 260px; justify-self: center; }
@@ -164,6 +165,18 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .montres { display: flex; justify-content: center; gap: 20px; }
 .montre { flex: 0 1 200px; min-width: 0; margin: 0; overflow: hidden; border: 9px solid #000000; border-radius: 52px; background: var(--texte); box-shadow: var(--ombre); }
 .montre img { width: 100%; }
+
+/* Passages : d'une salle à l'autre, puis au bureau. Dessin de plan (mur, porte, trajet), porte ouverte
+   par défaut : sans animation au défilement, ou si l'on préfère moins d'animations, rien ne bouge. */
+.passage { display: flex; align-items: flex-start; }
+.passage::before, .passage::after { content: ""; flex: 1; height: 1px; margin-top: 48px; background: var(--ligne); }
+.passage svg { flex: none; overflow: visible; fill: none; stroke: #9ca3af; stroke-width: 1.5; stroke-linecap: round; }   /* grey.400 */
+.passage::before { margin-right: -36px; }
+.passage::after { margin-left: -36px; }
+.passage:nth-of-type(even) svg { transform: scaleX(-1); }
+.passage-arc { stroke: var(--ligne); }
+.passage-trajet { stroke: var(--rouge); stroke-dasharray: 1 7; stroke-width: 2; }
+.passage-coach { fill: var(--rouge); stroke: none; }
 
 .aussi { margin-top: 24px; padding: 56px 64px; border-radius: 40px; background: var(--fond-doux); }
 .aussi h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin: 0 0 20px; }
@@ -192,7 +205,7 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
   .carte-1 figcaption span, .carte-3 figcaption span { display: none; }
   .faits { border-radius: 28px; justify-content: flex-start; }
   .fonction { grid-template-columns: 1fr; gap: 32px; padding: 40px 24px; border-radius: 32px; }
-  .fonction:nth-child(even) .fonction-texte { order: 0; }
+  .fonction:nth-of-type(even) .fonction-texte { order: 0; }
   .fonction .telephone { width: 228px; }
   .video { margin-top: 56px; }
   .tablette { border-width: 7px; border-radius: 20px; }
@@ -212,6 +225,22 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
   /* Sur un téléphone, seule la carte du milieu garde sa légende : les photos restent visibles. */
   .carte-1 figcaption, .carte-3 figcaption { display: none; }
 }
+/* Au défilement : la porte s'ouvre et le point la franchit ; l'écran de la salle glisse à sa place.
+   Seulement des transformations, liées à la position de la page (navigateurs qui le permettent). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    .passage { view-timeline: --passage block; }
+    .passage-porte, .passage-coach { animation: linear both; animation-timeline: --passage; }
+    .passage-porte { transform-origin: 36px 48px; animation-name: porte; animation-range: cover 18% cover 42%; }
+    .passage-coach { animation-name: marche; animation-range: cover 30% cover 68%; }
+    .passage-au-bureau .passage-coach { animation-name: marche-au-bureau; }
+    .fonction > figure, .fonction > .montres { animation: installe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes porte { from { transform: rotate(-90deg); } to { transform: none; } }
+@keyframes marche { from { transform: translateY(-48px); } to { transform: translateY(48px); } }
+@keyframes marche-au-bureau { from { transform: translateY(-112px); } to { transform: none; } }
+@keyframes installe { from { transform: translateY(28px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .carte { animation: none; }
   .bouton, .lien-fleche .fleche { transition: none; }

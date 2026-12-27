@@ -162,6 +162,35 @@ class TestSectionsAccueil(unittest.TestCase):
                 section = brut[brut.rindex("<section", 0, image):image]
                 self.assertIn(html.escape(RESERVE_NUTRITION[langue]), section)
 
+    def test_passages_entre_les_salles(self):  # une porte entre deux salles, la dernière mène au bureau
+        attendu = ["section"] + ["passage", "section"] * 8 + ["bureau", "section", "section"]
+        for langue in ACCUEIL:
+            with self.subTest(langue=langue):
+                brut = page_accueil(langue).brut
+                fonctions = brut[brut.index('<div class="fonctions">'):brut.index('<section class="aussi">')]
+                suite = re.findall(r'<(section) class="fonction|<div class="(passage(?: passage-au-bureau)?)"', fonctions)
+                noms = ["section" if s else "bureau" if "bureau" in p else "passage" for s, p in suite]
+                self.assertEqual(noms, attendu)
+                bureau = fonctions.index("passage-au-bureau")
+                self.assertEqual(re.search(r"ecrans/([\w-]+)", fonctions[bureau:]).group(1), "facturation")
+                # Décor : masqué aux lecteurs d'écran, hors de l'ordre de tabulation.
+                self.assertEqual(fonctions.count('<div class="passage'),
+                                 len(re.findall(r'<div class="passage[^"]*" aria-hidden="true"><svg [^>]*focusable="false">',
+                                                fonctions)))
+
+    def test_animations_au_defilement_facultatives(self):
+        css = (RACINE / "style.css").read_text(encoding="utf-8")
+        debut = css.index("@media (prefers-reduced-motion: no-preference) {")
+        bloc = css[debut:css.index("\n}\n", debut)]
+        self.assertIn("@supports (animation-timeline: view())", bloc)
+        self.assertNotIn("animation-timeline", css.replace(bloc, "").replace("@supports (animation-timeline", ""))
+        for nom in ("porte", "marche", "marche-au-bureau", "installe"):
+            with self.subTest(animation=nom):
+                self.assertRegex(bloc, rf"animation(?:-name)?: {nom}(?![\w-])")
+                # Seulement un déplacement : le contenu reste lisible à tout moment (ni opacité, ni masquage).
+                etapes = re.search(rf"@keyframes {nom} \{{(.*)\}}", css).group(1)
+                self.assertEqual(set(re.findall(r"([\w-]+):", etapes)), {"transform"})
+
     def test_autres_fonctions(self):
         for langue, titre in AUSSI.items():
             with self.subTest(langue=langue):

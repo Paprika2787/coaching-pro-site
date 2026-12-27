@@ -46,5 +46,9 @@ paths:
   « 12 mois ») n'est pas une promesse : il est admis tel quel.
 - Accueil, textes et textes alternatifs : ni paiement dans l'app, ni abonnement, ni facturation électronique (CGU :
   app gratuite, aucun paiement n'y transite) ; `tests/test_accueil.py` le vérifie en fr, en et es.
+- Accueil, passages entre les blocs (`rooms` et `passage` de `build.py`) : un coach va de salle en salle, puis à son
+  bureau (`OFFICE`, la section des devis et factures). Décor en SVG masqué aux lecteurs d'écran, animé par la seule
+  feuille de style au défilement : ni script, ni texte caché avant l'animation, rien ne bouge avec « réduire les
+  animations » ; un navigateur sans `animation-timeline` montre le dessin fixe, porte ouverte.
 - Publication : `_config.yml` exclut de GitHub Pages tout ce qui n'est pas le site ; un fichier ajouté hors
   des pages (source, outil, note) y entre.

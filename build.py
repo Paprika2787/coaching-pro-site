@@ -79,6 +79,15 @@ ARROW = ('<svg class="fleche" viewBox="0 0 16 16" width="16" height="16" aria-hi
          'focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" '
          'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
+# Passage entre deux blocs, dessine comme sur un plan : le mur, la porte et le trajet du coach (le point).
+# Le dernier passage mene au bureau (devis et factures, puis statistiques). Decor pur, masque aux lecteurs
+# d'ecran ; style.css l'anime au defilement.
+DOOR = ('<path class="passage-arc" d="M84 48A48 48 0 0 1 36 96"/><path class="passage-jambage" d="M36 42v12M84 42v12"/>'
+        '<path class="passage-porte" d="M36 48v48"/>')
+DESK = ('<rect class="passage-bureau" x="20" y="126" width="80" height="24" rx="5"/>'
+        '<path class="passage-bureau" d="M46 138h28M46 118a14 14 0 0 1 28 0"/>')
+OFFICE = "facturation"
+
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
@@ -216,6 +225,20 @@ def feature(f: dict) -> str:
             f'<p>{esc(f["texte"])}</p></div>{visual}</section>')
 
 
+def passage(office: bool) -> str:
+    height, end, desk, extra = (174, 112, DESK, " passage-au-bureau") if office else (96, 96, "", "")
+    return (f'<div class="passage{extra}" aria-hidden="true"><svg viewBox="0 0 120 {height}" width="120" '
+            f'height="{height}" focusable="false">{DOOR}{desk}<path class="passage-trajet" d="M60 0V{end}"/>'
+            f'<circle class="passage-coach" cx="60" cy="{112 if office else 48}" r="5"/></svg></div>')
+
+
+def rooms(features: list[dict]) -> str:
+    """Sections de fonctions, reliees par un passage jusqu'au bureau ; ensuite, on y reste."""
+    screens = [f["ecran"] for f in features]
+    office = screens.index(OFFICE)
+    return "".join((passage(i == office) if 0 < i <= office else "") + feature(f) for i, f in enumerate(features))
+
+
 def video_section(v: dict) -> str:
     videos = "".join(
         f'<video class="video-{ratio}" controls playsinline preload="none" '
@@ -232,7 +255,7 @@ def home_body(lang: str) -> str:
     support = PAGES["support"][lang][0]
     cards = "".join(photo_card(card, i) for i, card in enumerate(t["cartes"], start=1))
     facts = "".join(f"<li>{esc(fact)}</li>" for fact in t["faits"])
-    features = "".join(feature(f) for f in t["fonctions"])
+    features = rooms(t["fonctions"])
     more = "".join(f"<li>{esc(item)}</li>" for item in t["aussi"]["liste"])
     return f"""<section class="hero">
 <div class="hero-texte">
