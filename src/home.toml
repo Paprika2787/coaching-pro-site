@@ -4,6 +4,9 @@
 # src/legal-notice-fr.md).
 # « Le jour idéal » (programmes, trois langues) : formulation choisie par l'éditeur le 2 déc. 2026 (carte 486),
 # à ne pas changer sans son accord.
+# « Gestion d'activité » (devis et factures) : nom choisi par l'éditeur le 27 déc. 2026 pour le site seulement ;
+# l'app garde « Facturation », visible sur la capture.
+# [xx.video] : scènes de la vidéo de présentation (carte 537), dans l'ordre, titre puis sous-titre à l'écran.
 
 [fr]
 titre = "Coaching Pro, l'app des coachs sportifs et de leurs clients"
@@ -12,10 +15,11 @@ chapo = "Coaching Pro réunit vos clients, vos programmes et vos séances dans u
 pastille = "Bientôt sur l'App Store"
 lien_assistance = "Une question ? Écrivez-nous"
 ecran_hero = "Écran de l'app : le programme Prise de force et ses séances, semaine par semaine"
-faits = ["App iOS", "En français, en anglais et en espagnol", "Export et suppression de vos données depuis l'app"]
+faits = ["iPhone, iPad et Apple Watch", "En français, en anglais et en espagnol", "Export et suppression de vos données depuis l'app"]
 final_titre = "Une question avant de commencer ?"
 final_texte = "L'assistance répond à vos questions sur Coaching Pro, sur votre compte et sur vos données."
 final_bouton = "Contacter l'assistance"
+note_captures = "Écrans de l'app avec des données d'exemple."
 
 [[fr.cartes]]
 photo = "saut-ecart"
@@ -35,6 +39,40 @@ titre = "Prise de force"
 detail = "8 semaines · 3× / sem."
 alt = "Une sportive fait un squat avec un kettlebell"
 
+[fr.video]
+titre = "Coaching Pro en vidéo"
+texte = "Un tour de l'app, sans le son, avec des données d'exemple."
+nom = "Vidéo de présentation de Coaching Pro, sans le son"
+resume = "Lire le contenu de la vidéo"
+scenes = [
+  ["Coaching Pro", "Votre outil de coaching professionnel"],
+  ["Tous vos clients, au même endroit", "Fiche, mensurations et niveau de chaque client, sur iPhone comme sur iPad."],
+  ["Des programmes sur mesure", "Composez vos séances à partir de votre bibliothèque d'exercices, vidéos comprises."],
+  ["Chaque progrès se voit", "Séances, temps d'entraînement, revenus : vos statistiques en un coup d'œil."],
+  ["Vos clients ont leur espace", "Leurs programmes et leurs séances, guidées pas à pas, dans la même app."],
+  ["Chaque sortie compte", "VO2 max, temps estimés du 5 km au marathon et allure de chaque sortie."],
+  ["Des repères pour bien manger", "Besoins du jour, assiette type et repas composés, selon l'objectif de chacun."],
+  ["Jusque sur la montre", "L'agenda du jour et les séances guidées au poignet, série après série."],
+  ["Coaching Pro", "Pour les coachs et leurs clients"],
+]
+
+[fr.aussi]
+titre = "Et aussi dans l'app"
+liste = [
+  "Agenda et rappels de séance",
+  "Cours collectifs, avec leur capacité",
+  "Messagerie avec vos clients",
+  "Charges calculées depuis le 1RM",
+  "Moyenne de pas partagée par le client",
+  "Actualités fitness",
+]
+
+[[fr.fonctions]]
+ecran = "clients"
+titre = "Tous vos clients au même endroit"
+texte = "Retrouvez la fiche de chaque client, ses mensurations et ses programmes, sur iPhone comme sur iPad."
+alt = "Écran de l'app sur iPad : la liste des clients du coach et la fiche de l'un d'eux, avec des données d'exemple"
+
 [[fr.fonctions]]
 ecran = "programmes"
 titre = "Des programmes prêts à suivre"
@@ -48,14 +86,46 @@ texte = "Retrouvez une bibliothèque d'exercices illustrés prête à l'emploi, 
 alt = "Écran de l'app : la bibliothèque d'exercices"
 
 [[fr.fonctions]]
+ecran = "seance-guidee"
+titre = "Des séances guidées, étape par étape"
+texte = "L'app affiche l'exercice en cours, les répétitions et la série, puis un bouton fait passer à la suivante."
+alt = "Écran de l'app : une séance guidée, avec l'exercice en cours, ses répétitions et le bouton Série suivante"
+
+[[fr.fonctions]]
 ecran = "programmes-client"
 titre = "Vos clients suivent leurs séances dans la même app"
 texte = "Invitez un client par e-mail : il active son compte depuis votre invitation et retrouve les programmes que vous lui avez assignés."
 alt = "Écran de l'app côté client : les programmes assignés par le coach"
 
 [[fr.fonctions]]
+ecran = "carte-joueur"
+titre = "Une carte joueur pour chaque client"
+texte = "Cardio, mobilité, poids et puissance se notent depuis le bilan de départ. Avec la régularité des séances, ils donnent une note globale."
+alt = "Écran de l'app : la carte joueur d'un client et sa note globale, avec des données d'exemple"
+
+[[fr.fonctions]]
+ecran = "running"
+titre = "Un module running, client par client"
+texte = "Activez-le pour vos clients qui courent : vous suivez leurs sorties, leur VO2 max et leurs temps estimés. Leurs courses s'importent depuis Apple Santé."
+alt = "Écran de l'app : la VO2 max, les temps estimés et les sorties d'un client, avec des données d'exemple"
+
+[[fr.fonctions]]
+ecran = "nutrition"
+titre = "Des repères pour les repas"
+texte = "Activez le module nutrition et fixez l'objectif de votre client : il compose son assiette et la compare à ses repères. Ce n'est ni un avis médical ni un régime."
+alt = "Écran de l'app : une assiette composée et ses totaux comparés aux repères, avec des données d'exemple"
+
+[[fr.fonctions]]
+ecran = "montre-agenda"
+titre = "Jusque sur l'Apple Watch"
+texte = "Consultez l'agenda du jour et suivez une séance guidée au poignet, série après série."
+alt = "Écran de l'app sur Apple Watch : l'agenda du jour, avec des données d'exemple"
+ecran_bis = "montre-seance"
+alt_bis = "Écran de l'app sur Apple Watch : une séance guidée, série par série"
+
+[[fr.fonctions]]
 ecran = "facturation"
-titre = "Vos devis et vos factures au même endroit"
+titre = "Gestion d'activité"
 texte = "Créez un devis ou une facture, suivez son statut et partagez le PDF avec votre client."
 alt = "Écran de l'app : la liste des factures et des devis, avec leur statut, avec des données d'exemple"
 
@@ -72,10 +142,11 @@ chapo = "Coaching Pro brings your clients, programs and sessions together in one
 pastille = "Coming soon to the App Store"
 lien_assistance = "A question? Write to us"
 ecran_hero = "App screen (in French): the Strength gain program and its sessions, week by week"
-faits = ["iOS app", "In English, French and Spanish", "Export and delete your data from the app"]
+faits = ["iPhone, iPad and Apple Watch", "In English, French and Spanish", "Export and delete your data from the app"]
 final_titre = "A question before you start?"
 final_texte = "Our support team answers your questions about Coaching Pro, your account and your data."
 final_bouton = "Contact support"
+note_captures = "App screens in French, with sample data."
 
 [[en.cartes]]
 photo = "saut-ecart"
@@ -95,6 +166,40 @@ titre = "Strength gain"
 detail = "8 weeks · 3× / wk"
 alt = "A woman doing a squat with a kettlebell"
 
+[en.video]
+titre = "Coaching Pro on video (in French)"
+texte = "A tour of the app, without sound, with sample data."
+nom = "Coaching Pro presentation video (in French), without sound"
+resume = "Read what the video shows"
+scenes = [
+  ["Coaching Pro", "Your professional coaching tool"],
+  ["All your clients in one place", "Profile, measurements and level of each client, on iPhone and iPad alike."],
+  ["Tailor-made programs", "Build your sessions from your exercise library, videos included."],
+  ["Every bit of progress shows", "Sessions, training time, revenue: your statistics at a glance."],
+  ["Your clients have their own space", "Their programs and their sessions, guided step by step, in the same app."],
+  ["Every run counts", "VO2 max, estimated times from 5 km to the marathon and the pace of each run."],
+  ["Guidelines for eating well", "Daily needs, a typical plate and meals to build, according to each person's goal."],
+  ["Right to the watch", "The day's calendar and guided sessions on the wrist, set after set."],
+  ["Coaching Pro", "For coaches and their clients"],
+]
+
+[en.aussi]
+titre = "Also in the app"
+liste = [
+  "Calendar and session reminders",
+  "Group classes, with their capacity",
+  "Messaging with your clients",
+  "Loads calculated from the 1RM",
+  "Step average shared by the client",
+  "Fitness news",
+]
+
+[[en.fonctions]]
+ecran = "clients"
+titre = "All your clients in one place"
+texte = "Find each client's profile, measurements and programs, on iPhone and iPad alike."
+alt = "App screen on iPad (in French): the coach's list of clients and one client's profile, with sample data"
+
 [[en.fonctions]]
 ecran = "programmes"
 titre = "Programs ready to follow"
@@ -108,14 +213,46 @@ texte = "Find a ready-to-use library of illustrated exercises, which you can add
 alt = "App screen (in French): the exercise library"
 
 [[en.fonctions]]
+ecran = "seance-guidee"
+titre = "Guided sessions, step by step"
+texte = "The app shows the current exercise, the reps and the set, then a button moves on to the next one."
+alt = "App screen (in French): a guided session, with the current exercise, its reps and the Next set button"
+
+[[en.fonctions]]
 ecran = "programmes-client"
 titre = "Your clients follow their sessions in the same app"
 texte = "Invite a client by email: they activate their account from your invitation and find the programs you have assigned them."
 alt = "App screen (in French), client side: the programs assigned by the coach"
 
 [[en.fonctions]]
+ecran = "carte-joueur"
+titre = "A player card for each client"
+texte = "Cardio, mobility, weight and power are rated from the starting assessment. Together with session consistency, they give an overall rating."
+alt = "App screen (in French): a client's player card and overall rating, with sample data"
+
+[[en.fonctions]]
+ecran = "running"
+titre = "A running module, client by client"
+texte = "Turn it on for your clients who run: you follow their runs, VO2 max and estimated times. Their runs can be imported from Apple Health."
+alt = "App screen (in French): a client's VO2 max, estimated times and runs, with sample data"
+
+[[en.fonctions]]
+ecran = "nutrition"
+titre = "Guidelines for meals"
+texte = "Turn on the nutrition module and set your client's goal: they build their plate and compare it with their targets. It is neither medical advice nor a diet."
+alt = "App screen (in French): a plate and its totals compared with the targets, with sample data"
+
+[[en.fonctions]]
+ecran = "montre-agenda"
+titre = "Right to the Apple Watch"
+texte = "Check the day's calendar and follow a guided session on your wrist, set after set."
+alt = "App screen on Apple Watch (in French): the day's calendar, with sample data"
+ecran_bis = "montre-seance"
+alt_bis = "App screen on Apple Watch (in French): a guided session, set by set"
+
+[[en.fonctions]]
 ecran = "facturation"
-titre = "Your quotes and invoices in one place"
+titre = "Business management"
 texte = "Create a quote or an invoice, track its status and share the PDF with your client."
 alt = "App screen (in French): the list of invoices and quotes, with their status, with sample data"
 
@@ -132,10 +269,11 @@ chapo = "Coaching Pro reúne a sus clientes, sus programas y sus sesiones en una
 pastille = "Próximamente en el App Store"
 lien_assistance = "¿Una pregunta? Escríbanos"
 ecran_hero = "Pantalla de la app (en francés): el programa Ganancia de fuerza y sus sesiones, semana a semana"
-faits = ["App para iOS", "En español, francés e inglés", "Exportación y eliminación de sus datos desde la app"]
+faits = ["iPhone, iPad y Apple Watch", "En español, francés e inglés", "Exportación y eliminación de sus datos desde la app"]
 final_titre = "¿Una pregunta antes de empezar?"
 final_texte = "El soporte responde a sus preguntas sobre Coaching Pro, su cuenta y sus datos."
 final_bouton = "Contactar con soporte"
+note_captures = "Pantallas de la app en francés, con datos de ejemplo."
 
 [[es.cartes]]
 photo = "saut-ecart"
@@ -155,6 +293,40 @@ titre = "Ganancia de fuerza"
 detail = "8 semanas · 3× / sem."
 alt = "Una deportista hace una sentadilla con una pesa rusa"
 
+[es.video]
+titre = "Coaching Pro en vídeo (en francés)"
+texte = "Un recorrido por la app, sin sonido, con datos de ejemplo."
+nom = "Vídeo de presentación de Coaching Pro (en francés), sin sonido"
+resume = "Leer el contenido del vídeo"
+scenes = [
+  ["Coaching Pro", "Su herramienta de coaching profesional"],
+  ["Todos sus clientes en un mismo lugar", "Ficha, medidas y nivel de cada cliente, tanto en iPhone como en iPad."],
+  ["Programas a medida", "Cree sus sesiones a partir de su biblioteca de ejercicios, vídeos incluidos."],
+  ["Cada progreso se ve", "Sesiones, tiempo de entrenamiento, ingresos: sus estadísticas de un vistazo."],
+  ["Sus clientes tienen su espacio", "Sus programas y sus sesiones, guiadas paso a paso, en la misma app."],
+  ["Cada salida cuenta", "VO2 máx., tiempos estimados de 5 km a maratón y ritmo de cada salida."],
+  ["Referencias para comer bien", "Necesidades del día, plato tipo y comidas compuestas, según el objetivo de cada uno."],
+  ["Hasta en el reloj", "La agenda del día y las sesiones guiadas en la muñeca, serie tras serie."],
+  ["Coaching Pro", "Para los entrenadores y sus clientes"],
+]
+
+[es.aussi]
+titre = "Y además en la app"
+liste = [
+  "Agenda y recordatorios de sesión",
+  "Clases colectivas, con su capacidad",
+  "Mensajería con sus clientes",
+  "Cargas calculadas desde el 1RM",
+  "Media de pasos compartida por el cliente",
+  "Noticias de fitness",
+]
+
+[[es.fonctions]]
+ecran = "clients"
+titre = "Todos sus clientes en un mismo lugar"
+texte = "Encuentre la ficha de cada cliente, sus medidas y sus programas, tanto en iPhone como en iPad."
+alt = "Pantalla de la app en iPad (en francés): la lista de clientes del coach y la ficha de uno de ellos, con datos de ejemplo"
+
 [[es.fonctions]]
 ecran = "programmes"
 titre = "Programas listos para seguir"
@@ -168,14 +340,46 @@ texte = "Encuentre una biblioteca de ejercicios ilustrados lista para usar, que 
 alt = "Pantalla de la app (en francés): la biblioteca de ejercicios"
 
 [[es.fonctions]]
+ecran = "seance-guidee"
+titre = "Sesiones guiadas, paso a paso"
+texte = "La app muestra el ejercicio en curso, las repeticiones y la serie, y un botón pasa a la siguiente."
+alt = "Pantalla de la app (en francés): una sesión guiada, con el ejercicio en curso, sus repeticiones y el botón Serie siguiente"
+
+[[es.fonctions]]
 ecran = "programmes-client"
 titre = "Sus clientes siguen sus sesiones en la misma app"
 texte = "Invite a un cliente por correo electrónico: activa su cuenta desde su invitación y encuentra los programas que usted le ha asignado."
 alt = "Pantalla de la app (en francés), lado del cliente: los programas asignados por el coach"
 
 [[es.fonctions]]
+ecran = "carte-joueur"
+titre = "Una tarjeta de jugador para cada cliente"
+texte = "Cardio, movilidad, peso y potencia se puntúan desde la evaluación inicial. Junto con la regularidad de las sesiones, dan una nota global."
+alt = "Pantalla de la app (en francés): la tarjeta de jugador de un cliente y su nota global, con datos de ejemplo"
+
+[[es.fonctions]]
+ecran = "running"
+titre = "Un módulo de running, cliente por cliente"
+texte = "Actívelo para sus clientes que corren: usted sigue sus salidas, su VO2 máx. y sus tiempos estimados. Sus carreras se importan desde Apple Salud."
+alt = "Pantalla de la app (en francés): el VO2 máx., los tiempos estimados y las salidas de un cliente, con datos de ejemplo"
+
+[[es.fonctions]]
+ecran = "nutrition"
+titre = "Referencias para las comidas"
+texte = "Active el módulo de nutrición y fije el objetivo de su cliente: él compone su plato y lo compara con sus referencias. No es ni un consejo médico ni una dieta."
+alt = "Pantalla de la app (en francés): un plato compuesto y sus totales comparados con las referencias, con datos de ejemplo"
+
+[[es.fonctions]]
+ecran = "montre-agenda"
+titre = "Hasta en el Apple Watch"
+texte = "Consulte la agenda del día y siga una sesión guiada en la muñeca, serie tras serie."
+alt = "Pantalla de la app en Apple Watch (en francés): la agenda del día, con datos de ejemplo"
+ecran_bis = "montre-seance"
+alt_bis = "Pantalla de la app en Apple Watch (en francés): una sesión guiada, serie por serie"
+
+[[es.fonctions]]
 ecran = "facturation"
-titre = "Sus presupuestos y facturas en un mismo lugar"
+titre = "Gestión de la actividad"
 texte = "Cree un presupuesto o una factura, siga su estado y comparta el PDF con su cliente."
 alt = "Pantalla de la app (en francés): la lista de facturas y presupuestos, con su estado, con datos de ejemplo"
 

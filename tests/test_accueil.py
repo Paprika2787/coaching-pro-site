@@ -1,5 +1,5 @@
-"""Contrôles des sections Facturation et Statistiques de l'accueil (carte 494 « Accueil du site :
-mettre en avant Statistiques et Facturation », commentaires RG). Les images publiées et leurs
+"""Contrôles des sections de l'accueil : devis et factures (« Gestion d'activité » sur le site, « Facturation »
+dans l'app) et Statistiques (carte 494, commentaires RG), puis les autres fonctions de l'app et leurs captures. Les images publiées et leurs
 empreintes restent dans test_pages.py. Bibliothèque standard seulement.
 """
 import html
@@ -14,7 +14,7 @@ from test_pages import ACCUEIL, CAPTURES, RACINE, Page, page_accueil
 # texte alternatif. Les captures montrent des montants : leur texte alternatif les dit « données d'exemple ».
 SECTIONS = {
     "fr": (
-        ("facturation", "Vos devis et vos factures au même endroit",
+        ("facturation", "Gestion d'activité",
          "Créez un devis ou une facture, suivez son statut et partagez le PDF avec votre client.",
          "Écran de l'app : la liste des factures et des devis, avec leur statut, avec des données d'exemple"),
         ("statistiques", "Votre activité en chiffres",
@@ -22,7 +22,7 @@ SECTIONS = {
          "Écran de l'app : les statistiques du coach sur 30 jours, avec des données d'exemple"),
     ),
     "en": (
-        ("facturation", "Your quotes and invoices in one place",
+        ("facturation", "Business management",
          "Create a quote or an invoice, track its status and share the PDF with your client.",
          "App screen (in French): the list of invoices and quotes, with their status, with sample data"),
         ("statistiques", "Your activity in figures",
@@ -30,7 +30,7 @@ SECTIONS = {
          "App screen (in French): the coach's statistics over 30 days, with sample data"),
     ),
     "es": (
-        ("facturation", "Sus presupuestos y facturas en un mismo lugar",
+        ("facturation", "Gestión de la actividad",
          "Cree un presupuesto o una factura, siga su estado y comparta el PDF con su cliente.",
          "Pantalla de la app (en francés): la lista de facturas y presupuestos, con su estado, con datos de ejemplo"),
         ("statistiques", "Su actividad en cifras",
@@ -38,6 +38,21 @@ SECTIONS = {
          "Pantalla de la app (en francés): las estadísticas del coach en 30 días, con datos de ejemplo"),
     ),
 }
+# Ordre des sections de fonctions, le même dans les trois langues, et taille affichée de chaque capture
+# (les captures nettes ont le double de pixels) dans son cadre.
+ORDRE = ("clients", "programmes", "exercices", "seance-guidee", "programmes-client", "carte-joueur", "running",
+         "nutrition", "montre-agenda", "montre-seance", "facturation", "statistiques")
+TAILLES = {"clients": (683, 512, "tablette"), "carte-joueur": (390, 259, "vignette"),
+           "montre-agenda": (208, 248, "montre"), "montre-seance": (208, 248, "montre")}
+TELEPHONE = (390, 844, "telephone")
+# Captures qui montrent des mesures, des notes ou des montants : leur texte alternatif le dit.
+DONNEES_EXEMPLE = {"clients", "carte-joueur", "running", "nutrition", "montre-agenda", "facturation", "statistiques"}
+MENTION_EXEMPLE = {"fr": "données d'exemple", "en": "sample data", "es": "datos de ejemplo"}
+# Le module nutrition donne des repères : la section reprend la réserve de l'app.
+RESERVE_NUTRITION = {"fr": "Ce n'est ni un avis médical ni un régime.",
+                     "en": "It is neither medical advice nor a diet.",
+                     "es": "No es ni un consejo médico ni una dieta."}
+AUSSI = {"fr": "Et aussi dans l'app", "en": "Also in the app", "es": "Y además en la app"}
 # Textes interdits sur l'accueil (RG9). Paiement et abonnement : l'app est gratuite et aucun paiement n'y transite
 # (CGU de l'app). Facturation électronique : l'app ne la propose pas. « Payée », statut d'une facture,
 # « página » et « correo electrónico » restent permis.
@@ -74,6 +89,14 @@ def blocs_webp(chemin: Path) -> list[str]:
     return blocs
 
 
+def taille_webp(chemin: Path) -> tuple[int, int]:
+    """Largeur et hauteur d'un WebP avec perte (bloc « VP8 » en tête de fichier)."""
+    octets = chemin.read_bytes()
+    if octets[12:16] != b"VP8 " or octets[23:26] != b"\x9d\x01\x2a":
+        raise ValueError(f"WebP sans bloc VP8 en tête : {chemin.name}")
+    return (int.from_bytes(octets[26:28], "little") & 0x3FFF, int.from_bytes(octets[28:30], "little") & 0x3FFF)
+
+
 class TestSectionsAccueil(unittest.TestCase):
     def test_sections_facturation_et_statistiques(self):  # RG6, RG7, RG10
         for langue, sections in SECTIONS.items():
@@ -90,12 +113,62 @@ class TestSectionsAccueil(unittest.TestCase):
                     self.assertGreater(brut.index(section), debut)
                     debut = brut.index(section)
 
+    def test_ordre_des_fonctions(self):
+        for langue in ACCUEIL:
+            with self.subTest(langue=langue):
+                brut = page_accueil(langue).brut
+                fonctions = brut[brut.index('<div class="fonctions">'):brut.index('<section class="aussi">')]
+                self.assertEqual(tuple(re.findall(r'src="/assets/ecrans/([\w-]+)\.webp"', fonctions)), ORDRE)
+
+    def test_nom_de_la_facturation(self):  # « Gestion d'activité » sur le site seulement
+        for langue, ancien in (("fr", "Vos devis et vos factures"), ("en", "Your quotes and invoices"),
+                               ("es", "Sus presupuestos y facturas")):
+            with self.subTest(langue=langue):
+                p = page_accueil(langue)
+                self.assertNotIn(ancien, p.texte)
+                self.assertNotRegex(p.texte, r"(?i)\bfacturation\b|\bbilling\b|\bfacturación\b")
+
     def test_dimensions_des_captures(self):  # RG10
         for langue in ACCUEIL:
             brut = page_accueil(langue).brut
-            for capture in CAPTURES:
+            for capture in sorted(CAPTURES):
+                largeur, hauteur, cadre = TAILLES.get(Path(capture).stem, TELEPHONE)
                 with self.subTest(langue=langue, capture=capture):
-                    self.assertRegex(brut, f'<img src="/{re.escape(capture)}" [^>]*width="390" height="844">')
+                    self.assertRegex(brut, f'<figure class="{cadre}[^"]*"><img src="/{re.escape(capture)}" '
+                                           f'[^>]*width="{largeur}" height="{hauteur}">')
+
+    def test_proportions_des_captures(self):  # l'image n'est pas déformée, et a au moins un pixel par point
+        for capture in sorted(CAPTURES):
+            with self.subTest(capture=capture):
+                largeur, hauteur, _ = TAILLES.get(Path(capture).stem, TELEPHONE)
+                reelle, haute = taille_webp(RACINE / capture)
+                self.assertGreaterEqual(reelle, largeur)
+                self.assertAlmostEqual(reelle / haute, largeur / hauteur, delta=0.001)
+
+    def test_donnees_d_exemple(self):  # écrit aussi à l'écran, au-dessus des captures
+        for langue in ACCUEIL:
+            note = re.search(r'<p class="note-captures">(.*?)</p>\n<div class="fonctions">', page_accueil(langue).brut)
+            self.assertIn(MENTION_EXEMPLE[langue], html.unescape(note.group(1)))
+            alts = {Path(src).stem: alt for src, alt, _ in page_accueil(langue).images}
+            for ecran in sorted(DONNEES_EXEMPLE):
+                with self.subTest(langue=langue, ecran=ecran):
+                    self.assertIn(MENTION_EXEMPLE[langue], alts[ecran])
+
+    def test_reserve_du_module_nutrition(self):
+        for langue in ACCUEIL:
+            with self.subTest(langue=langue):
+                brut = page_accueil(langue).brut
+                image = brut.index("/assets/ecrans/nutrition.webp")
+                section = brut[brut.rindex("<section", 0, image):image]
+                self.assertIn(html.escape(RESERVE_NUTRITION[langue]), section)
+
+    def test_autres_fonctions(self):
+        for langue, titre in AUSSI.items():
+            with self.subTest(langue=langue):
+                brut = page_accueil(langue).brut
+                section = re.search(r'<section class="aussi">(.*?)</section>', brut).group(1)
+                self.assertIn(f"<h2>{html.escape(titre)}</h2>", section)
+                self.assertEqual(section.count("<li>"), 6)
 
     def test_textes_interdits_sur_l_accueil(self):  # RG9
         for langue in ACCUEIL:

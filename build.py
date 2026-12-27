@@ -9,7 +9,7 @@ Les marqueurs {editeur}, {hebergeur} et {contact} des sources sont remplaces par
 les valeurs de la table [legal] de .socle/projet.toml (une seule source).
 Les textes legaux n'existent qu'en francais, comme dans l'app : leurs pages portent,
 en anglais et en espagnol, la phrase de LegalFrenchOnlyBanner (catalogue de l'app).
-Toutes les ressources (police, photos, captures, icone, feuille de style) sont servies
+Toutes les ressources (police, photos, captures, video, icone, feuille de style) sont servies
 par le site : aucune ne vient d'un autre domaine."""
 import html
 import pathlib
@@ -63,7 +63,17 @@ NOT_FOUND = {
 LEGAL = tomllib.loads((ROOT / ".socle" / "projet.toml").read_text(encoding="utf-8"))["legal"]
 TEXTS = tomllib.loads((ROOT / "src" / "home.toml").read_text(encoding="utf-8"))
 # Dimensions des images, ecrites dans le HTML pour que la page ne saute pas au chargement.
-SCREEN_SIZE = (390, 844)
+# Captures : (largeur, hauteur) affichees et cadre. Les captures nettes (2x) ont le double de pixels.
+SCREEN = (390, 844, "telephone")
+SCREENS = {
+    "clients": (683, 512, "tablette"),
+    "carte-joueur": (390, 259, "vignette"),
+    "montre-agenda": (208, 248, "montre"),
+    "montre-seance": (208, 248, "montre"),
+}
+# Video de presentation (carte 537) : memes fichiers francais sur les trois accueils. style.css
+# affiche le format 16:9 a partir de 768 px de large, et le format 9:16 en dessous.
+VIDEOS = {"16-9": (1920, 1080), "9-16": (1080, 1920)}
 PHOTO_SIZES = {"saut-ecart": (960, 640), "montees-genoux": (640, 960), "squat-kettlebell": (960, 640)}
 ARROW = ('<svg class="fleche" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" '
          'focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" '
@@ -190,10 +200,31 @@ def photo_card(card: dict, index: int) -> str:
             f'<span>{esc(card["detail"])}</span></figcaption></figure>')
 
 
-def phone(screen: str, alt: str, extra: str = "") -> str:
-    width, height = SCREEN_SIZE
-    return (f'<figure class="telephone{extra}"><img src="/assets/ecrans/{screen}.webp" '
+def capture(screen: str, alt: str, extra: str = "") -> str:
+    width, height, frame = SCREENS.get(screen, SCREEN)
+    return (f'<figure class="{frame}{extra}"><img src="/assets/ecrans/{screen}.webp" '
             f'alt="{esc(alt)}" width="{width}" height="{height}"></figure>')
+
+
+def feature(f: dict) -> str:
+    visual, extra = capture(f["ecran"], f["alt"]), ""
+    if "ecran_bis" in f:
+        visual = f'<div class="montres">{visual}{capture(f["ecran_bis"], f["alt_bis"])}</div>'
+    if SCREENS.get(f["ecran"], SCREEN)[2] == "tablette":
+        extra = " fonction-large"
+    return (f'<section class="fonction{extra}"><div class="fonction-texte"><h2>{esc(f["titre"])}</h2>'
+            f'<p>{esc(f["texte"])}</p></div>{visual}</section>')
+
+
+def video_section(v: dict) -> str:
+    videos = "".join(
+        f'<video class="video-{ratio}" controls playsinline preload="none" '
+        f'poster="/assets/video/presentation-{ratio}.webp" src="/assets/video/presentation-{ratio}.mp4" '
+        f'width="{width}" height="{height}" aria-label="{esc(v["nom"])}"></video>'
+        for ratio, (width, height) in VIDEOS.items())
+    scenes = "".join(f"<li><strong>{esc(title)}</strong> <span>{esc(text)}</span></li>" for title, text in v["scenes"])
+    return (f'<section class="video"><h2>{esc(v["titre"])}</h2><p>{esc(v["texte"])}</p>{videos}'
+            f'<details><summary>{esc(v["resume"])}</summary><ol>{scenes}</ol></details></section>')
 
 
 def home_body(lang: str) -> str:
@@ -201,10 +232,8 @@ def home_body(lang: str) -> str:
     support = PAGES["support"][lang][0]
     cards = "".join(photo_card(card, i) for i, card in enumerate(t["cartes"], start=1))
     facts = "".join(f"<li>{esc(fact)}</li>" for fact in t["faits"])
-    features = "".join(
-        f'<section class="fonction"><div class="fonction-texte"><h2>{esc(f["titre"])}</h2>'
-        f'<p>{esc(f["texte"])}</p></div>{phone(f["ecran"], f["alt"])}</section>'
-        for f in t["fonctions"])
+    features = "".join(feature(f) for f in t["fonctions"])
+    more = "".join(f"<li>{esc(item)}</li>" for item in t["aussi"]["liste"])
     return f"""<section class="hero">
 <div class="hero-texte">
 <h1>{esc(t["accroche"])}</h1>
@@ -213,11 +242,14 @@ def home_body(lang: str) -> str:
 </div>
 <div class="hero-visuel">
 <div class="cartes">{cards}</div>
-{phone("programme-seances", t["ecran_hero"], " telephone-hero")}
+{capture("programme-seances", t["ecran_hero"], " telephone-hero")}
 </div>
 </section>
 <ul class="faits">{facts}</ul>
+{video_section(t["video"])}
+<p class="note-captures">{esc(t["note_captures"])}</p>
 <div class="fonctions">{features}</div>
+<section class="aussi"><h2>{esc(t["aussi"]["titre"])}</h2><ul>{more}</ul></section>
 <section class="final">
 <h2>{esc(t["final_titre"])}</h2>
 <p>{esc(t["final_texte"])}</p>

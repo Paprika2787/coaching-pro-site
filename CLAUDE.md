@@ -27,7 +27,8 @@ Process : skill `carte` du socle (cartes du projet Coaching Pro)
 - Textes et libellés repris de l'app (chemins de menu, délai de réponse, phrase « en français seulement ») :
   recopiés de `Localizable.xcstrings` et de la politique de l'app, vérifiés par `tests/test_pages.py`.
 - Politique de confidentialité : recopie mot pour mot de celle de l'app (`.claude/rules/pages-generees.md`).
-- Images : `.claude/rules/images.md` (photos créditées, captures de l'app, aucun fichier du kit SportScape).
+- Images et vidéo : `.claude/rules/images.md` (photos créditées, captures de l'app, vidéo de présentation, aucun
+  fichier du kit SportScape).
 - Éditeur, hébergeur du site et contact : table `[legal]` du profil, citée par `{editeur}`, `{hebergeur}` et
   `{contact}` ; mêmes éditeur et contact que `[legal]` de coaching-pro.
 
@@ -36,5 +37,5 @@ Process : skill `carte` du socle (cartes du projet Coaching Pro)
 - `build.py` : accueils (`HOME`), sortes de page et chemins par langue (`PAGES`), pages en français seulement,
   gabarit, pied de page.
 - `src/` : textes source ; `tests/` ; `style.css` (couleurs et police Manrope du design system de l'app) ;
-  `assets/` (police, photos, captures, icône) ; `CNAME` (domaine de Pages) ; `_config.yml` (Pages ne publie que
+  `assets/` (police, photos, captures, vidéo, icône) ; `CNAME` (domaine de Pages) ; `_config.yml` (Pages ne publie que
   le site : sources, outils et notes exclus).

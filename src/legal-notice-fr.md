@@ -29,5 +29,5 @@ Le site ne dépose aucun cookie, ne charge aucune ressource d'un autre site et n
 - Photo de montées de genoux : Julia Rekamie, sur [Unsplash](https://unsplash.com/photos/2aHSA17X17c)
 - Photo d'un squat avec kettlebell : Meagan Stone, sur [Unsplash](https://unsplash.com/photos/r951FqxHTao)
 - Photos publiées selon la [licence Unsplash](https://unsplash.com/license).
-- Captures d'écran : application Coaching Pro. Les photos qu'on y voit viennent d'Unsplash (pompes : Vitaly Gariev, sur [Unsplash](https://unsplash.com/photos/JLhZ0kvpMx4) ; squat : Meagan Stone, ci-dessus) et du kit SportScape de Pixlayer, utilisé par l'application.
+- Captures d'écran et vidéo de présentation : application Coaching Pro. Les photos qu'on y voit viennent d'Unsplash (pompes : Vitaly Gariev, sur [Unsplash](https://unsplash.com/photos/JLhZ0kvpMx4) ; tractions : Vitaly Gariev, sur [Unsplash](https://unsplash.com/photos/f6gAtE-UR-Y) ; squat : Meagan Stone, ci-dessus) et du kit SportScape de Pixlayer, utilisé par l'application.
 - Police : Manrope, sous licence SIL Open Font License 1.1 ([texte de la licence](/assets/fonts/OFL.txt)).
