@@ -124,13 +124,65 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .faits li { display: flex; align-items: baseline; gap: 10px; }
 .faits li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--rouge); transform: translateY(-1px); }
 
-.fonctions { display: grid; gap: 24px; margin-top: 48px; }
+/* Vidéo de présentation : 9:16 sur petit écran, tenue dans la hauteur visible ; 16:9 à partir de 768 px.
+   Une vidéo en display: none ne prend ni le focus ni de place, et n'est pas lue par un lecteur d'écran. */
+.video { margin-top: 72px; text-align: center; }
+.video h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; margin: 0 0 12px; }
+.video > p { margin: 0 auto 28px; max-width: 34em; color: var(--texte-2); font-size: 18px; }
+.video video { height: auto; margin: 0 auto; border-radius: var(--rayon); background: var(--texte); box-shadow: var(--ombre); }
+.video-16-9 { display: none; width: 100%; aspect-ratio: 16 / 9; }
+.video-9-16 { display: block; width: min(100%, 360px, calc((100vh - 32px) * 9 / 16)); width: min(100%, 360px, calc((100svh - 32px) * 9 / 16)); aspect-ratio: 9 / 16; }
+@media (min-width: 768px) {
+  .video-16-9 { display: block; }
+  .video-9-16 { display: none; }
+}
+.video details { max-width: 768px; margin: 28px auto 0; text-align: left; }
+.video summary { width: fit-content; margin: 0 auto; padding: 10px 16px; color: var(--rouge-fonce); font-weight: 700; cursor: pointer; }
+.video summary:hover { color: var(--rouge); }
+.video ol { margin: 12px 0 0; padding: 24px 24px 24px 48px; border-radius: var(--rayon); background: var(--fond-doux); }
+.video li + li { margin-top: 12px; }
+.video li::marker { color: var(--rouge); font-weight: 700; }
+.video li span { display: block; color: var(--texte-2); }
+
+.note-captures { margin: 56px 0 0; color: var(--texte-2); font-size: 15px; text-align: center; }
+.fonctions { display: grid; margin-top: 16px; }
+.fonction + .fonction { margin-top: 24px; }
 .fonction { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center;
   padding: 56px 64px; border-radius: 40px; background: var(--fond-doux); }
-.fonction:nth-child(even) .fonction-texte { order: 2; }
+.fonction:nth-of-type(even) .fonction-texte { order: 2; }
 .fonction h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; margin: 0 0 16px; }
 .fonction p { margin: 0; max-width: 30em; color: var(--texte-2); font-size: 18px; }
 .fonction .telephone { width: 260px; justify-self: center; }
+/* Autres cadres : iPad (section sur toute la largeur, l'écran serait illisible sur une demi-colonne),
+   carte isolée et Apple Watch. */
+.fonction-large { grid-template-columns: minmax(0, 1fr); gap: 40px; justify-items: center; text-align: center; }
+.fonction-large p { margin: 0 auto; }
+.fonction-large p, .video > p { text-wrap: balance; }
+.tablette { width: 100%; max-width: 820px; margin: 0; overflow: hidden; border: 12px solid var(--texte); border-radius: 32px; background: var(--blanc); box-shadow: var(--ombre); }
+.tablette img { width: 100%; }
+.vignette { width: 100%; max-width: 420px; margin: 0; justify-self: center; overflow: hidden; border-radius: var(--rayon); background: var(--blanc); box-shadow: var(--ombre-douce); }
+.vignette img { width: 100%; }
+.montres { display: flex; justify-content: center; gap: 20px; }
+.montre { flex: 0 1 200px; min-width: 0; margin: 0; overflow: hidden; border: 9px solid #000000; border-radius: 52px; background: var(--texte); box-shadow: var(--ombre); }
+.montre img { width: 100%; }
+
+/* Passages : d'une salle à l'autre, puis au bureau. Dessin de plan (mur, porte, trajet), porte ouverte
+   par défaut : sans animation au défilement, ou si l'on préfère moins d'animations, rien ne bouge. */
+.passage { display: flex; align-items: flex-start; }
+.passage::before, .passage::after { content: ""; flex: 1; height: 1px; margin-top: 48px; background: var(--ligne); }
+.passage svg { flex: none; overflow: visible; fill: none; stroke: #9ca3af; stroke-width: 1.5; stroke-linecap: round; }   /* grey.400 */
+.passage::before { margin-right: -36px; }
+.passage::after { margin-left: -36px; }
+.passage:nth-of-type(even) svg { transform: scaleX(-1); }
+.passage-arc { stroke: var(--ligne); }
+.passage-trajet { stroke: var(--rouge); stroke-dasharray: 1 7; stroke-width: 2; }
+.passage-coach { fill: var(--rouge); stroke: none; }
+
+.aussi { margin-top: 24px; padding: 56px 64px; border-radius: 40px; background: var(--fond-doux); }
+.aussi h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin: 0 0 20px; }
+.aussi ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px 32px; margin: 0; padding: 0; list-style: none; }
+.aussi li { display: flex; align-items: baseline; gap: 10px; font-weight: 600; }
+.aussi li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--rouge); transform: translateY(-1px); }
 
 .final { margin-top: 24px; padding: 64px 48px; border-radius: 40px; background: var(--rouge-fonce); color: var(--blanc); text-align: center; }
 .final h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; margin: 0 0 12px; }
@@ -153,13 +205,19 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
   .carte-1 figcaption span, .carte-3 figcaption span { display: none; }
   .faits { border-radius: 28px; justify-content: flex-start; }
   .fonction { grid-template-columns: 1fr; gap: 32px; padding: 40px 24px; border-radius: 32px; }
-  .fonction:nth-child(even) .fonction-texte { order: 0; }
+  .fonction:nth-of-type(even) .fonction-texte { order: 0; }
   .fonction .telephone { width: 228px; }
+  .video { margin-top: 56px; }
+  .tablette { border-width: 7px; border-radius: 20px; }
+  .aussi { padding: 40px 24px; border-radius: 32px; }
   .final { padding: 48px 24px; border-radius: 32px; }
 }
 @media (max-width: 420px) {
   .entete, main, .pied { padding-left: 16px; padding-right: 16px; }
   .hero-visuel { height: 470px; }
+  .fonction { padding-left: 16px; padding-right: 16px; }
+  .montres { gap: 12px; }
+  .montre { border-width: 6px; border-radius: 36px; }
   .telephone-hero { width: 204px; right: 4px; }
   .cartes { width: 150px; left: 0; top: 150px; }
   .carte-2 { width: 108%; margin-left: 0; }
@@ -167,6 +225,22 @@ h1, h2 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
   /* Sur un téléphone, seule la carte du milieu garde sa légende : les photos restent visibles. */
   .carte-1 figcaption, .carte-3 figcaption { display: none; }
 }
+/* Au défilement : la porte s'ouvre et le point la franchit ; l'écran de la salle glisse à sa place.
+   Seulement des transformations, liées à la position de la page (navigateurs qui le permettent). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    .passage { view-timeline: --passage block; }
+    .passage-porte, .passage-coach { animation: linear both; animation-timeline: --passage; }
+    .passage-porte { transform-origin: 36px 48px; animation-name: porte; animation-range: cover 18% cover 42%; }
+    .passage-coach { animation-name: marche; animation-range: cover 30% cover 68%; }
+    .passage-au-bureau .passage-coach { animation-name: marche-au-bureau; }
+    .fonction > figure, .fonction > .montres { animation: installe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes porte { from { transform: rotate(-90deg); } to { transform: none; } }
+@keyframes marche { from { transform: translateY(-48px); } to { transform: translateY(48px); } }
+@keyframes marche-au-bureau { from { transform: translateY(-112px); } to { transform: none; } }
+@keyframes installe { from { transform: translateY(28px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .carte { animation: none; }
   .bouton, .lien-fleche .fleche { transition: none; }

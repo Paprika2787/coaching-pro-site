@@ -73,10 +73,17 @@ PHOTOS = {
 # en particulier aucune photo du kit SportScape, dont la licence interdit de redistribuer les fichiers.
 CAPTURES = {"assets/ecrans/programme-seances.webp", "assets/ecrans/programmes.webp",
             "assets/ecrans/exercices.webp", "assets/ecrans/programmes-client.webp",
-            "assets/ecrans/facturation.webp", "assets/ecrans/statistiques.webp"}
+            "assets/ecrans/facturation.webp", "assets/ecrans/statistiques.webp",
+            "assets/ecrans/clients.webp", "assets/ecrans/seance-guidee.webp",
+            "assets/ecrans/carte-joueur.webp", "assets/ecrans/running.webp",
+            "assets/ecrans/nutrition.webp", "assets/ecrans/montre-agenda.webp",
+            "assets/ecrans/montre-seance.webp"}
+# Vidéo de présentation (carte 537) : un fichier et une affiche (image de la vidéo) par format.
+VIDEOS = {"assets/video/presentation-16-9.mp4", "assets/video/presentation-9-16.mp4"}
+AFFICHES = {"assets/video/presentation-16-9.webp", "assets/video/presentation-9-16.webp"}
 ICONES = {"favicon.png", "assets/icone.png"}
 POLICE = {"assets/fonts/manrope.ttf", "assets/fonts/OFL.txt"}
-# Empreinte SHA-256 de chaque image publiée (sans métadonnées) : une image remplacée sous le même nom,
+# Empreinte SHA-256 de chaque image et vidéo publiée (sans métadonnées) : une image remplacée sous le même nom,
 # par exemple une photo du kit renommée, fait échouer test_images_publiees.
 EMPREINTES = {
     "assets/photos/montees-genoux.jpg": "a5551b6fc2591655791b1500b976c2a6eba1c951e6f6ce40138f3b83e0e24a1b",
@@ -88,6 +95,17 @@ EMPREINTES = {
     "assets/ecrans/programmes-client.webp": "71e890dd2253d5e2a2b4ee1644ec05ad261449f149b8e5e83e6c4d968127843b",
     "assets/ecrans/programmes.webp": "bcc87d845f0ebded344b39d076b73af509e20add94262d9b4080f83c2d4ed8e2",
     "assets/ecrans/statistiques.webp": "b5a2e527513b9a909dc9defcf2c7e4125283272295a6e52b8b10895674d0b221",
+    "assets/ecrans/carte-joueur.webp": "cc1f0a03e20c27426a8ad617abcb399b5eb3e1cbe5ba0c4666ea6b2976246c0a",
+    "assets/ecrans/clients.webp": "228a7427cee01fe5b98717b17de9ddbb8066d6556c8e4e40ab25685d8ef6abc1",
+    "assets/ecrans/montre-agenda.webp": "0079b5aa072977b76c5bae361a1a41c3f19e8c44b6d0f5279a3b5d077066605e",
+    "assets/ecrans/montre-seance.webp": "904a1140d7b513673a6c2236b44b200b4e9670c72e90f732f88ef82c1df9d89c",
+    "assets/ecrans/nutrition.webp": "b2a0e916e7893efb31a1d3c4b0541d421cad039a17427ffa4feafe31b8f22a2b",
+    "assets/ecrans/running.webp": "1b7dbea97f7ca875923471d1b86299926fe5fba8b797b23b61ff945f90e904eb",
+    "assets/ecrans/seance-guidee.webp": "52e6673060bd32b99d133038e0ca8b7711d8b6e58e9d207eb7652f9cb7b81ab2",
+    "assets/video/presentation-16-9.mp4": "bc95756fe58eb147a29fc2bfdae56b63b6e829eb3d743cf97bd6a6e6573b1508",
+    "assets/video/presentation-16-9.webp": "6b520041764a70a721383dc7ecc10d0bb175f6f1227ab3b1ebef1646acba4330",
+    "assets/video/presentation-9-16.mp4": "a543c2b44503047635126c774a942821817529790497f99b75be0f6c9b94c4a8",
+    "assets/video/presentation-9-16.webp": "8f5ba2ce2a6556ad330ac678daa40a8dc683a0d5e2d0a0044c3b62e151d0ffcd",
     "favicon.png": "51ac4f08d84563ecd38ede232f242d7396a7aafef9e6023ac1a953db3c8e77f9",
     "assets/icone.png": "8981563f48db4fd3c796f727e2e1a2deec0480759d72e2a2ab5abe86882ca2f7",
 }
@@ -248,9 +266,11 @@ class TestAccueil(unittest.TestCase):
                 self.assertIn(auteur, credits)
                 self.assertIn(f'href="{url}"', credits)
         self.assertIn('href="https://unsplash.com/license"', credits)
-        # Photos visibles dans les captures : la vignette « Pompes » (Unsplash) et le kit SportScape.
+        # Photos visibles dans les captures et la vidéo : pompes et tractions (Unsplash), kit SportScape.
+        self.assertIn("Captures d'écran et vidéo de présentation", credits)
         self.assertIn("Vitaly Gariev", credits)
         self.assertIn('href="https://unsplash.com/photos/JLhZ0kvpMx4"', credits)
+        self.assertIn('href="https://unsplash.com/photos/f6gAtE-UR-Y"', credits)
         self.assertIn("Pixlayer", credits)
         self.assertIn('href="/assets/fonts/OFL.txt"', credits)
 
@@ -289,11 +309,12 @@ class TestGabarit(unittest.TestCase):
         fichiers = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=RACINE, env=env,
                                   check=True, capture_output=True, text=True).stdout.split()
         images = {f for f in fichiers
-                  if re.search(r"\.(png|jpe?g|webp|gif|svg|avif|heic)$", f, re.IGNORECASE)}
-        self.assertEqual(images - (set(PHOTOS) | CAPTURES | ICONES), set(),
-                         "image publiée hors des photos créditées, des captures et des icônes")
-        self.assertEqual((set(PHOTOS) | CAPTURES | ICONES) - images, set())
-        self.assertEqual(set(EMPREINTES), set(PHOTOS) | CAPTURES | ICONES)
+                  if re.search(r"\.(png|jpe?g|webp|gif|svg|avif|heic|mp4|mov|m4v|webm)$", f, re.IGNORECASE)}
+        permises = set(PHOTOS) | CAPTURES | ICONES | VIDEOS | AFFICHES
+        self.assertEqual(images - permises, set(),
+                         "image ou vidéo publiée hors des photos créditées, des captures, de la vidéo et des icônes")
+        self.assertEqual(permises - images, set())
+        self.assertEqual(set(EMPREINTES), permises)
         for image, empreinte in EMPREINTES.items():
             with self.subTest(image=image):
                 self.assertEqual(hashlib.sha256((RACINE / image).read_bytes()).hexdigest(), empreinte,
@@ -320,7 +341,7 @@ class TestGabarit(unittest.TestCase):
         self.assertFalse((RACINE / ".nojekyll").exists())
         site = {"index.html", "en/index.html", "es/index.html", "404.html", "style.css", "CNAME"}
         site |= {url.strip("/") + "/index.html" for chemins in CHEMINS.values() for url in chemins.values()}
-        site |= set(PHOTOS) | CAPTURES | ICONES | POLICE
+        site |= set(PHOTOS) | CAPTURES | ICONES | POLICE | VIDEOS | AFFICHES
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         suivis = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=RACINE, env=env,
                                 check=True, capture_output=True, text=True).stdout.split()
