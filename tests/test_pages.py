@@ -49,7 +49,7 @@ SOURCE_HEBERGEUR = "https://docs.github.com/en/site-policy/privacy-policies/gith
 # Politique de l'app (RG3) : DocumentVersion.privacyPolicy et sa date d'effet (UserConsent.swift), puis les
 # rubriques de LegalDocument.privacyPolicy, numérotées comme dans l'app. Le texte entier se compare avec
 # scripts/comparer-politique.py, qui lit les fichiers de l'app dans son checkout (dépôt privé).
-POLITIQUE_VERSION = "Version 1.2.0 · Entrée en vigueur le 2 décembre 2026"
+POLITIQUE_VERSION = "Version 1.10.0 · Entrée en vigueur le 25 décembre 2026"
 RUBRIQUES_POLITIQUE = (
     "Qui est responsable de vos données ?",
     "Pourquoi collectons-nous vos données ?",
